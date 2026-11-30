@@ -49,17 +49,17 @@ a{color:var(--blue)}
 code{font-size:13.5px;background:var(--tile);padding:1px 5px;border-radius:5px}
 footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .tw{overflow-x:auto}
-.mychart{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:230px;margin:1.5rem 0 .25rem;border-bottom:1px solid var(--line)}
+.mychart{position:relative;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;align-items:end;height:230px;margin:1.5rem 0 .25rem;border-bottom:1px solid var(--line)}
 .mycol{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;position:relative}
 .mycol .seg{width:100%;transition:height .15s}
-.mycol .tot{position:absolute;left:0;right:0;text-align:center;font-size:11.5px;font-weight:650;font-variant-numeric:tabular-nums}
-.myx{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;font-size:12px;color:var(--muted);text-align:center}
+.mycol .tot{position:absolute;left:-6px;right:-6px;text-align:center;font-size:10.5px;font-weight:650;font-variant-numeric:tabular-nums}
+.myx{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;font-size:12px;color:var(--muted);text-align:center}
 .myline{position:absolute;left:0;right:0;border-top:2px dashed var(--muted);pointer-events:none}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin-top:.75rem}
 .leg span{display:inline-flex;align-items:center;gap:6px}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:2px}
 .fine{font-size:12px;line-height:1.55;color:var(--muted);margin-top:2rem}
-@media (max-width:560px){.mycol .tot{font-size:10px}.mychart,.myx{gap:3px}.row{grid-template-columns:1fr auto;gap:2px 12px}.row input{grid-column:1/-1;grid-row:2}.bar{grid-template-columns:1fr}h1{font-size:25px}}
+@media (max-width:560px){.mycol .tot{display:none}.mychart,.myx{gap:2px}.myx{font-size:10px}.row{grid-template-columns:1fr auto;gap:2px 12px}.row input{grid-column:1/-1;grid-row:2}.bar{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
 <body>
@@ -106,29 +106,27 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 </section>
 
 <h2>More than one year</h2>
-<p>One year of spending is only part of the picture. Each year's capex starts earning the year after it's spent, and the servers from different years overlap. This view stacks Amazon, Alphabet and Microsoft's 2025 spending (actual), 2026 (guidance) and 2027 (your assumption), using the assumptions set above.</p>
+<p>One year of spending is only part of the picture. Each year's capex starts earning the year after it's spent, and the servers from different years overlap. This view stacks Amazon, Alphabet and Microsoft's 2025 spending (actual), 2026 (guidance) and the years after that (your assumption), using the assumptions set above.</p>
 <section class="card" aria-label="Multi-year view">
-<div class="row"><label for="g27">2027 capex vs. 2026</label><input type="range" id="g27" min="-50" max="75" step="5" value="0"><output id="g27O" for="g27"></output></div>
-<div class="co" style="margin-top:.25rem"><label><input type="checkbox" id="inc25" checked> Include 2025 spending ($341B)</label></div>
+<div class="row"><label for="lastv">Years of spending</label><input type="range" id="lastv" min="2027" max="2030" step="1" value="2029"><output id="lastvO" for="lastv"></output></div>
+<div class="row"><label for="gr">Capex growth per year after 2026</label><input type="range" id="gr" min="-20" max="30" step="5" value="0"><output id="grO" for="gr"></output></div>
+<div class="co" style="margin-top:.25rem"><label><input type="checkbox" id="inc25" checked> Include 2025 spending ($341B, actual)</label></div>
 <div class="tiles">
   <div class="tile"><div class="k">Peak revenue needed</div><div class="v" id="myPeak"></div><div class="s" id="myPeakS"></div></div>
   <div class="tile"><div class="k">Compared with the three clouds today</div><div class="v" id="myPct"></div><div class="s">AWS + Google Cloud + Azure, Q3 2026 × 4 = $439B</div></div>
+  <div class="tile"><div class="k">Total capex in this view</div><div class="v" id="myTot"></div><div class="s" id="myTotS"></div></div>
 </div>
-<div class="mychart" id="mychart" role="img" aria-label="Stacked bars of revenue needed each year from 2026 to 2035, by year of spending, with a dashed line at today's cloud revenue"></div>
+<div class="mychart" id="mychart" role="img" aria-label="Stacked bars of revenue needed each year from 2026 to 2040, by year of spending, with a dashed line at today's cloud revenue"></div>
 <div class="myx" id="myx"></div>
-<div class="leg">
-  <span><i style="background:#b5d4f4"></i>2025 spending</span>
-  <span><i style="background:var(--blue)"></i>2026 spending</span>
-  <span><i style="background:#0c447c"></i>2027 spending</span>
-  <span><i style="background:none;border-top:2px dashed var(--muted);height:0;width:16px;border-radius:0"></i>AWS + Google Cloud + Azure today</span>
-</div>
-<p class="note" style="margin-top:.75rem">On small screens, totals are in $ billions. No company has given 2027 guidance yet; Alphabet says its 2027 capex will "increase significantly." Today's $439B of cloud revenue already includes some payoff from 2025 and earlier spending.</p>
+<div class="leg" id="myleg"></div>
+<p class="note" style="margin-top:.75rem">Bar totals are in $ billions. No company has given guidance past 2026; Alphabet says its 2027 capex will "increase significantly," so flat is a conservative default. Today's $439B of cloud revenue already includes some payoff from 2025 and earlier spending.</p>
 </section>
 
 <h2>How it works</h2>
 <p>This is the NPV rule from our Unit 6 case turned around. Instead of asking whether a project's cash flows beat its cost, we ask what constant annual cash flow <em>C</em> over the asset's life <em>n</em> makes NPV equal zero at required return <em>r</em>:</p>
 <p style="text-align:center;font-family:Georgia,serif;font-size:18px"><em>C</em> = <em>I</em> × <em>r</em> / (1 − (1 + <em>r</em>)<sup>−<em>n</em></sup>)</p>
 <p>That's the same calculation as a loan payment (Excel <code>=PMT(r, n, -I)</code>). Check it on a financial calculator: <code>N = 6, I/Y = 10, PV = −590, FV = 0, CPT PMT</code> → <strong>135.5</strong>. Servers and buildings wear out at different speeds, so the page adds two of these annuities together.</p>
+<p>We checked these on a BA II Plus emulator: all $590B over 6 years gives PMT = 135.47; the base case is servers (PV −383.5, N 6) = 88.05 plus buildings (PV −206.5, N 25) = 22.75, for 110.80. <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026/tree/main/assets/ba-ii-plus-check">Screenshots</a>.</p>
 <p>To turn cash flow into revenue, we assume new revenue earns an EBITDA margin <em>m</em>, taxed at 21%, with straight-line depreciation <em>D</em> as a tax shield: revenue = (<em>C</em> − 0.21 × <em>D</em>) / (<em>m</em> × 0.79).</p>
 
 <h2>Inputs, as of Q3 2026 earnings (October 2026)</h2>
@@ -161,7 +159,7 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 <h2>Where AI got it wrong</h2>
 <p>We built this with Claude. Early on it flagged a reported $33.2B Azure revenue figure as probably made up, because Microsoft used to report only Azure's quarterly growth rate. That was out of date: in October 2026 Microsoft reported Azure's quarterly revenue for the first time, and its release shows $33,165 million. Then, while fixing that, the AI overcorrected and called it Microsoft's first dollar figure for Azure ever. An independent check caught that Microsoft had already disclosed Azure's annual revenue. Both times, the fix was the same: open the company's own document.</p>
 
-<p class="fine"><strong>What this is not.</strong> A back-of-the-envelope model built in a week for a finance class, not a forecast or investment advice. Each year's capex is treated as a project that starts earning the following year; 2027 spending is an assumption, and the model stops at three years of spending. Not all of this capex is for cloud: Amazon's includes its retail network. The companies define capex differently (cash vs. including finance leases; Microsoft's figures are calendar-year). The EBITDA margin is AWS's current average, applied to new revenue. Required return and building life are assumptions.</p>
+<p class="fine"><strong>What this is not.</strong> A back-of-the-envelope model built in a week for a finance class, not a forecast or investment advice. Each year's capex is treated as a project that starts earning the following year; spending after 2026 is an assumption (no company has given guidance), and the model stops at the last year of spending you choose. Not all of this capex is for cloud: Amazon's includes its retail network. The companies define capex differently (cash vs. including finance leases; Microsoft's figures are calendar-year). The EBITDA margin is AWS's current average, applied to new revenue. Required return and building life are assumptions.</p>
 
 <footer>
 Built by Blake Joplin and [Partner] for FIN 3010 (Prof. Marcus Painter), Chaifetz School of Business, Saint Louis University. Code and model: <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026">github.com/blakedjoplin/Fin_Case_Study_FL2026</a>.
@@ -195,8 +193,8 @@ function calc(){
   multi();
 }
 const NARROW=()=>matchMedia('(max-width:560px)').matches;
-const CLOUD26=590, CAPEX25=341.2, YEARS=[2026,2027,2028,2029,2030,2031,2032,2033,2034,2035];
-const VCOL={2025:'#b5d4f4',2026:'var(--blue)',2027:'#0c447c'};
+const CLOUD26=590, CAPEX25=341.2, YEARS=Array.from({length:15},(_,i)=>2026+i);
+const RAMP=['#cfe2f7','#85b7eb','#378add','#185fa5','#0c447c','#042c53'];
 function vrev(c,k,r,ns,s,nb,m){
   if(k<1||c<=0)return 0;
   const sv=c*s,bd=c*(1-s);let cf=0,d=0;
@@ -205,30 +203,39 @@ function vrev(c,k,r,ns,s,nb,m){
   return cf?Math.max(0,(cf-T*d)/(m*(1-T))):0;
 }
 function multi(){
-  const r=+$('r').value/100,ns=+$('ns').value,s=+$('s').value/100,nb=+$('nb').value,m=+$('m').value/100,g=+$('g27').value/100;
-  $('g27O').value=(g>=0?'+':'')+Math.round(g*100)+'%';
-  const vint={2026:CLOUD26,2027:CLOUD26*(1+g)};if($('inc25').checked)vint[2025]=CAPEX25;
-  const rows=YEARS.map(y=>{const p={};for(const v in vint)p[v]=vrev(vint[v],y-v,r,ns,s,nb,m);return p;});
+  const r=+$('r').value/100,ns=+$('ns').value,s=+$('s').value/100,nb=+$('nb').value,m=+$('m').value/100;
+  const last=+$('lastv').value,g=+$('gr').value/100;
+  const vint={};if($('inc25').checked)vint[2025]=CAPEX25;vint[2026]=CLOUD26;
+  for(let y=2027;y<=last;y++)vint[y]=CLOUD26*Math.pow(1+g,y-2026);
+  const vs=Object.keys(vint).map(Number).sort();
+  $('lastvO').value=vs.length+' yrs';
+  $('grO').value=(g>=0?'+':'')+Math.round(g*100)+'%';
+  const col=v=>RAMP[Math.min(v-2025,RAMP.length-1)];
+  const rows=YEARS.map(y=>{const p={};vs.forEach(v=>p[v]=vrev(vint[v],y-v,r,ns,s,nb,m));return p;});
   const tots=rows.map(p=>Object.values(p).reduce((a,b)=>a+b,0));
-  const peak=Math.max(...tots),max=Math.max(peak,RUN)*1.15;
+  const peak=Math.max(...tots),max=Math.max(peak,RUN)*1.12;
   const py=YEARS.filter((y,i)=>Math.round(tots[i])===Math.round(peak));
   $('myPeak').textContent=fmt(peak);
   $('myPeakS').textContent='a year in '+(py.length>1?py[0]+'–'+String(py[py.length-1]).slice(2):py[0]);
   $('myPct').textContent=Math.round(peak/RUN*100)+'%';
+  const totc=vs.reduce((a,v)=>a+vint[v],0);
+  $('myTot').textContent='$'+(totc/1000).toFixed(2)+'T';
+  $('myTotS').textContent=vs[0]+'–'+last+' spending by the three companies';
   const ch=$('mychart');ch.innerHTML='';
   YEARS.forEach((y,i)=>{
-    const col=document.createElement('div');col.className='mycol';
-    [2025,2026,2027].forEach(v=>{if(rows[i][v]>0){const seg=document.createElement('div');seg.className='seg';seg.style.height=(rows[i][v]/max*100)+'%';seg.style.background=VCOL[v];seg.title=v+' spending: '+fmt(rows[i][v]);col.appendChild(seg);}});
-    const t=document.createElement('div');t.className='tot';t.style.bottom='calc('+(tots[i]/max*100)+'% + 2px)';t.textContent=tots[i]?(NARROW()?Math.round(tots[i]):fmt(tots[i])):'';col.appendChild(t);
-    ch.appendChild(col);
+    const c=document.createElement('div');c.className='mycol';
+    vs.forEach(v=>{if(rows[i][v]>0){const seg=document.createElement('div');seg.className='seg';seg.style.height=(rows[i][v]/max*100)+'%';seg.style.background=col(v);seg.style.borderTop='1px solid var(--card)';seg.title=v+' spending: '+fmt(rows[i][v]);c.appendChild(seg);}});
+    const t=document.createElement('div');t.className='tot';t.style.bottom='calc('+(tots[i]/max*100)+'% + 2px)';t.textContent=tots[i]?Math.round(tots[i]):'';c.appendChild(t);
+    ch.appendChild(c);
   });
   const ln=document.createElement('div');ln.className='myline';ln.style.bottom=(RUN/max*100)+'%';ch.appendChild(ln);
-  $('myx').innerHTML=YEARS.map(y=>'<div>'+(NARROW()?"'"+String(y).slice(2):y)+'</div>').join('');
+  $('myx').innerHTML=YEARS.map((y,i)=>'<div>'+(i===0?y:(NARROW()&&i%2?'':"'"+String(y).slice(2)))+'</div>').join('');
+  $('myleg').innerHTML=vs.map(v=>'<span><i style="background:'+col(v)+'"></i>'+v+(v===2025?' (actual)':v===2026?' (guidance)':' (assumed)')+'</span>').join('')+'<span><i style="background:none;border-top:2px dashed var(--muted);height:0;width:16px;border-radius:0"></i>AWS + Google Cloud + Azure today</span>';
 }
 document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{
   const p=PRESETS[b.dataset.p];for(const k in p)$(k).value=p[k];calc();
 }));
-[...boxes,...['r','ns','s','nb','m','g27','inc25'].map($)].forEach(el=>el.addEventListener('input',calc));
+[...boxes,...['r','ns','s','nb','m','lastv','gr','inc25'].map($)].forEach(el=>el.addEventListener('input',calc));
 calc();
 addEventListener('resize',multi);
 </script>

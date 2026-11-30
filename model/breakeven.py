@@ -112,15 +112,16 @@ def main() -> None:
     all_cf = breakeven_cf(CAPEX_B, 0.10, 6)
     print(f"\nAll four (${CAPEX_B:.0f}B), 10%, 6 yrs: ${all_cf:.1f}B/yr cash flow")
 
-    print(f"\nMore than one year: 2025 actual ${CAPEX_2025_B['total']:.1f}B, 2026 ${CLOUD_CAPEX_B:.0f}B, "
-          f"2027 = 2026 (flat, assumption)")
-    by_year = multi_year()
-    print("year   " + "  ".join(f"{v:>6}" for v in VINTAGES) + "   total  % of today")
+    vint = default_vintages()
+    print(f"\nMore than one year: 2025 actual ${CAPEX_2025_B['total']:.1f}B, 2026 ${CLOUD_CAPEX_B:.0f}B guidance, "
+          f"2027-{LAST_VINTAGE} assumed to grow {GROWTH_AFTER_2026:.0%}/yr")
+    by_year = multi_year(vint)
+    print("year  " + "  ".join(f"{v:>6}" for v in vint) + "    total  % of today")
     for y, parts in by_year.items():
         tot = sum(parts.values())
-        print(f"{y}  " + "  ".join(f"{parts[v]:6.1f}" for v in VINTAGES) + f"  {tot:6.1f}  {tot / CLOUD_RUN_RATE_B:5.0%}")
+        print(f"{y}  " + "  ".join(f"{parts[v]:6.1f}" for v in vint) + f"  {tot:7.1f}  {tot / CLOUD_RUN_RATE_B:5.0%}")
     peak_y = max(by_year, key=lambda y: sum(by_year[y].values()))
-    print(f"Peak: ${sum(by_year[peak_y].values()):.0f}B in {peak_y}")
+    print(f"Peak: ${sum(by_year[peak_y].values()):.0f}B in {peak_y}  (total capex 2025-{LAST_VINTAGE}: ${sum(vint.values()):.0f}B)")
 
 
 # ---- More than one year ---------------------------------------------------
@@ -131,7 +132,19 @@ CAPEX_2025_B = {
     "Microsoft": 118.0,  # CY2025 incl. finance leases, CFO on calls: 21.4 + 24.2 + 34.9 + 37.5
 }
 CAPEX_2025_B["total"] = sum(CAPEX_2025_B.values())   # ~341.2
-VINTAGES = (2025, 2026, 2027)
+FIRST_VINTAGE, LAST_VINTAGE = 2025, 2029    # five years of spending
+GROWTH_AFTER_2026 = 0.0                      # assumption: no company has given 2027+ guidance
+
+
+def default_vintages(last: int = LAST_VINTAGE, growth: float = GROWTH_AFTER_2026) -> dict:
+    """2025 actual, 2026 guidance, then 2026 grown at `growth` per year through `last`."""
+    v = {2025: CAPEX_2025_B["total"], 2026: CLOUD_CAPEX_B}
+    for y in range(2027, last + 1):
+        v[y] = CLOUD_CAPEX_B * (1 + growth) ** (y - 2026)
+    return v
+
+
+VINTAGES = tuple(default_vintages())
 
 
 def vintage_revenue(capex: float, years_since: int, r: float = REQUIRED_RETURN,
@@ -151,9 +164,9 @@ def vintage_revenue(capex: float, years_since: int, r: float = REQUIRED_RETURN,
     return max(0.0, revenue_needed(cf, dep, margin)) if cf else 0.0
 
 
-def multi_year(capex_by_vintage: dict | None = None, first: int = 2026, last: int = 2035, **kw) -> dict:
+def multi_year(capex_by_vintage: dict | None = None, first: int = 2026, last: int = 2040, **kw) -> dict:
     """Revenue needed in each calendar year, by vintage. Each year's spending starts earning the next year."""
-    capex_by_vintage = capex_by_vintage or {2025: CAPEX_2025_B["total"], 2026: CLOUD_CAPEX_B, 2027: CLOUD_CAPEX_B}
+    capex_by_vintage = capex_by_vintage or default_vintages()
     return {y: {v: vintage_revenue(c, y - v, **kw) for v, c in capex_by_vintage.items()}
             for y in range(first, last + 1)}
 
