@@ -24,4 +24,4 @@ python model/breakeven.py
 No dependencies beyond Python 3.
 
 ## Status
-Capex guidance and cloud revenue verified against each company's own Q3 2026 earnings release or call transcript (Oct 21–29, 2026). AWS EBITDA margin from Amazon's Q3 2026 10-Q; server lives from each company's 10-K; server/building split from Meta's FY2025 10-K. Required return and building life are labeled assumptions. This is a back-of-the-envelope model, not a forecast.
+Capex guidance and cloud revenue verified against each company's own Q3 2026 earnings release or call transcript (Oct 21–29, 2026). AWS EBITDA margin from Amazon's Q3 2026 10-Q; server lives from each company's 10-K; server/building split from Alphabet's Q3 2026 call (65/35), cross-checked with Meta's 10-K. Required return and building life are labeled assumptions. This is a back-of-the-envelope model, not a forecast.

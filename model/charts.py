@@ -29,18 +29,21 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK, "axes.labe
 
 CREDIT = f"Blake Joplin & {PARTNER} · FIN 3010, Saint Louis University"
 SOURCES = "Sources: company Q3 2026 earnings releases, calls and 10-Qs/10-Ks (Oct 2026)"
-TITLE = "Big Tech's 2026 AI build-out needs\n$200–360B of new revenue every year"
+_S = scenarios()
+LO, HI = _S[0][2], _S[2][2]
+PCT = f"{LO / CLOUD_RUN_RATE_B:.0%}–{HI / CLOUD_RUN_RATE_B:.0%}".replace("%–", "–")
+TITLE = f"Big Tech's 2026 capex needs ${LO:.0f}–{HI:.0f}B\nof new revenue a year for six years"
 SUB = (f"${CLOUD_CAPEX_B:.0f}B of 2026 capex (Amazon, Alphabet, Microsoft) at a 10% required return.\n"
-       f"That's 46–83% of what AWS, Google Cloud and Azure earn today.")
-FOOT = ("Back-of-the-envelope NPV, not a forecast. Treats one year of capex as one project; "
-        "lives and margins are assumptions.")
+       f"That's {PCT} of what AWS, Google Cloud and Azure earn today.")
+FOOT = ("Back-of-the-envelope NPV, not a forecast. One year of capex as one project; "
+        "after year 6 only the buildings share (~$45B/yr) remains.")
 
 
 def _rows():
     s = scenarios()
     return [
         ("AWS + Google Cloud + Azure\nrevenue today (Q3 2026 × 4)", CLOUD_RUN_RATE_B, GRAY),
-        (f"Needed: AWS's margin ({AWS_EBITDA_MARGIN:.0%}),\nservers 6 yrs + buildings 25 yrs", s[0][2], BLUE_LIGHT),
+        (f"Needed: AWS's margin ({AWS_EBITDA_MARGIN:.0%}),\n65% servers 6 yrs, 35% bldgs 25 yrs", s[0][2], BLUE_LIGHT),
         ("Needed: AWS's margin,\neverything lasts 6 yrs", s[1][2], BLUE),
         ("Needed: 40% margin,\neverything lasts 6 yrs", s[2][2], BLUE_LIGHT),
     ]
@@ -84,7 +87,7 @@ def hero_portrait() -> None:
     fig.text(0.06, 0.955, TITLE, fontsize=13.5, fontweight="bold", va="top")
     fig.text(0.06, 0.845,
              f"${CLOUD_CAPEX_B:.0f}B of 2026 capex (Amazon, Alphabet,\nMicrosoft) at a 10% required return.\n"
-             "That's 46–83% of what AWS, Google Cloud\nand Azure earn today.",
+             f"That's {PCT} of what AWS, Google Cloud\nand Azure earn today.",
              fontsize=8.5, color=MUTED, va="top")
     fig.text(0.06, 0.12, "Back-of-the-envelope NPV, not a forecast.\nLives and margins are assumptions.",
              fontsize=7, color=MUTED, va="top")
@@ -113,7 +116,7 @@ def heatmap() -> None:
     ax.tick_params(length=0)
     for j in (2, 3):
         ax.add_patch(plt.Rectangle((j - 0.5, -0.5), 1, 3, fill=False, ec=INK, lw=1.6))
-    fig.text(0.04, 0.93, "How long the servers last matters more than the required return",
+    fig.text(0.04, 0.93, "Within typical ranges, server life matters more than the required return",
              fontsize=14, fontweight="bold", va="top")
     fig.text(0.04, 0.86, f"Annual after-tax cash flow that makes NPV = 0 on ${CLOUD_CAPEX_B:.0f}B of 2026 capex "
              "(Amazon, Alphabet, Microsoft).\nOutlined: 5–6 years, the typical server lives in these companies' 10-Ks.",

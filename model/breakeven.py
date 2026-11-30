@@ -36,7 +36,7 @@ TAX = 0.21               # US federal statutory rate
 REQUIRED_RETURN = 0.10   # assumption (8-12% range shown)
 SERVER_LIFE = 6          # Alphabet "generally ... six years"; Meta 5.5; Microsoft 2-6; Amazon 5-6
 BUILDING_LIFE = 25       # assumption within Alphabet's 7-40 yr range for buildings
-SERVER_SHARE = 0.60      # Meta FY2025 10-K gross PP&E: servers $98.0B vs buildings $55.6B (64%)
+SERVER_SHARE = 0.65      # Alphabet CFO, Q3 2026 call: ~65% servers/networking, 35% data centers; Meta 10-K PP&E 64/36
 
 
 def breakeven_cf(capex: float, r: float, n: float) -> float:
