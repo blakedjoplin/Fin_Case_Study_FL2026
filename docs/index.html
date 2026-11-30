@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What would AI data centers have to earn? A break-even calculator</title>
-<meta name="description" content="A back-of-the-envelope NPV calculator for the roughly $730B Amazon, Alphabet, Meta and Microsoft plan to spend on capex in 2026.">
+<meta name="description" content="A back-of-the-envelope NPV calculator for Big Tech's 2026 AI capex: how much new revenue would it take to break even?">
 <meta property="og:title" content="What would AI data centers have to earn?">
-<meta property="og:description" content="Break-even NPV calculator for Big Tech's ~$730B of 2026 capex. FIN 3010, Saint Louis University.">
+<meta property="og:description" content="Break-even NPV calculator for Big Tech's 2026 capex. FIN 3010, Saint Louis University.">
 <meta property="og:image" content="https://blakedjoplin.github.io/Fin_Case_Study_FL2026/hero-revenue-needed.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--ink:#1f1f1e;--ink2:#52514e;--muted:#6b6a65;--line:#e1e0d9;--bg:#fafaf8;--card:#fff;--tile:#f1efe8;--blue:#2a78d6;--blue-l:#85b7eb;--gray:#b4b2a9;--warn-bg:#faeeda;--warn:#633806;--r:10px}
-@media (prefers-color-scheme:dark){:root{--ink:#f0efec;--ink2:#c3c2b7;--muted:#9a9890;--line:#2c2c2a;--bg:#151515;--card:#1f1f1f;--tile:#2a2a28;--blue:#3987e5;--blue-l:#2a5c94;--gray:#5f5e5a;--warn-bg:#412402;--warn:#fac775}}
+:root{--ink:#1f1f1e;--ink2:#52514e;--muted:#6b6a65;--line:#e1e0d9;--bg:#fafaf8;--card:#fff;--tile:#f1efe8;--blue:#2a78d6;--gray:#b4b2a9;--warn-bg:#faeeda;--warn:#633806;--r:10px}
+@media (prefers-color-scheme:dark){:root{--ink:#f0efec;--ink2:#c3c2b7;--muted:#9a9890;--line:#2c2c2a;--bg:#151515;--card:#1f1f1f;--tile:#2a2a28;--blue:#3987e5;--gray:#5f5e5a;--warn-bg:#412402;--warn:#fac775}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:760px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
@@ -18,6 +19,9 @@ h1{font-size:30px;line-height:1.2;margin:0 0 .5rem;font-weight:700}
 h2{font-size:19px;margin:2.25rem 0 .75rem;font-weight:650}
 .lede{color:var(--ink2);font-size:17px;margin:0 0 1.5rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.4rem;margin:1rem 0}
+.co{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 .5rem}
+.co label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;user-select:none}
+.co input{accent-color:var(--blue)}
 .row{display:grid;grid-template-columns:200px minmax(0,1fr) 72px;gap:12px;align-items:center;margin:10px 0}
 .row label{font-size:14px;color:var(--ink2)}
 .row output{font-size:14px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
@@ -31,16 +35,20 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .bar{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;font-size:14px}
 .track{position:relative;height:26px}
 .fill{position:relative;height:100%;border-radius:0 5px 5px 0;transition:width .15s}
-.fill span{position:absolute;top:3px;font-weight:650;font-size:13.5px;margin-left:8px;white-space:nowrap}
+.fill span{position:absolute;left:100%;top:3px;font-weight:650;font-size:13.5px;margin-left:8px;white-space:nowrap}
 .note{font-size:13px;color:var(--muted)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:.75rem}
+.presets button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.presets button:hover{border-color:var(--blue)}
 .warn{background:var(--warn-bg);color:var(--warn);border-radius:var(--r);padding:.75rem 1rem;font-size:14px;margin:1rem 0}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--ink2);font-weight:600}
-td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 a{color:var(--blue)}
 code{font-size:13.5px;background:var(--tile);padding:1px 5px;border-radius:5px}
 footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.tw{overflow-x:auto}
 @media (max-width:560px){.row{grid-template-columns:1fr auto;gap:2px 12px}.row input{grid-column:1/-1;grid-row:2}.bar{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
@@ -48,15 +56,23 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 <main>
 <p class="note">FIN 3010 · Principles of Finance · Saint Louis University · Fall 2026</p>
 <h1>What would AI data centers have to earn?</h1>
-<p class="lede">Amazon, Alphabet, Meta and Microsoft expect to spend about <strong>$730 billion</strong> on capital expenditures in 2026. Treat that as one capital budgeting project: what annual cash flow makes it break even, with an NPV of zero? Move the sliders to test the assumptions.</p>
+<p class="lede">Amazon, Alphabet and Microsoft expect to spend about <strong>$590 billion</strong> on capital expenditures in 2026 (Meta adds another $140 billion). Treat one year of that spending as a single capital budgeting project: what annual cash flow makes it break even, with an NPV of zero, and how much new revenue is that?</p>
 
 <section class="card" aria-label="Break-even calculator">
-<div class="row"><label for="cap">2026 capex ($B)</label><input type="range" id="cap" min="400" max="1000" step="10" value="730"><output id="capO" for="cap"></output></div>
+<div class="note" style="margin-bottom:6px">Whose 2026 capex?</div>
+<div class="co" id="cos">
+  <label><input type="checkbox" value="220" checked> Amazon $220B</label>
+  <label><input type="checkbox" value="200" checked> Alphabet $200B</label>
+  <label><input type="checkbox" value="170" checked> Microsoft $170B</label>
+  <label><input type="checkbox" value="140" id="meta"> Meta $140B</label>
+</div>
+<p class="note" id="metaNote" style="display:none;margin:0 0 .5rem">Meta has no cloud business; its AI payoff shows up as advertising revenue, so compare its share against its ad business, not the cloud bar below.</p>
+
 <div class="row"><label for="r">Required return (WACC)</label><input type="range" id="r" min="6" max="14" step="0.5" value="10"><output id="rO" for="r"></output></div>
 <div class="row"><label for="ns">Server and chip life (years)</label><input type="range" id="ns" min="3" max="8" step="0.5" value="6"><output id="nsO" for="ns"></output></div>
-<div class="row"><label for="s">Share of capex in servers and chips</label><input type="range" id="s" min="0" max="100" step="5" value="100"><output id="sO" for="s"></output></div>
+<div class="row"><label for="s">Share of capex in servers and chips</label><input type="range" id="s" min="0" max="100" step="5" value="60"><output id="sO" for="s"></output></div>
 <div class="row"><label for="nb">Building and power life (years)</label><input type="range" id="nb" min="10" max="40" step="1" value="25"><output id="nbO" for="nb"></output></div>
-<div class="row"><label for="m">EBITDA margin on new revenue</label><input type="range" id="m" min="30" max="70" step="5" value="50"><output id="mO" for="m"></output></div>
+<div class="row"><label for="m">EBITDA margin on new revenue</label><input type="range" id="m" min="30" max="70" step="0.1" value="58.7"><output id="mO" for="m"></output></div>
 
 <div class="tiles">
   <div class="tile"><div class="k">After-tax cash flow needed, every year</div><div class="v" id="cfO"></div><div class="s" id="cfS"></div></div>
@@ -65,42 +81,50 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 
 <div class="bars" aria-label="New revenue needed compared with today's cloud revenue">
   <div class="bar"><div>AWS + Google Cloud + Azure today<br><span class="note">Q3 2026 revenue × 4</span></div><div class="track"><div class="fill" id="b1" style="background:var(--gray)"><span id="b1t"></span></div></div></div>
-  <div class="bar"><div>New revenue 2026 capex needs<br><span class="note">at your assumptions</span></div><div class="track"><div class="fill" id="b2" style="background:var(--blue)"><span id="b2t"></span></div></div></div>
+  <div class="bar"><div>New revenue needed<br><span class="note">at your assumptions</span></div><div class="track"><div class="fill" id="b2" style="background:var(--blue)"><span id="b2t"></span></div></div></div>
 </div>
-<p class="note">Defaults: 10% required return, 6-year life, all capex treated as servers. Lower the server share to blend in longer-lived buildings.</p>
+
+<div class="presets" aria-label="Scenarios">
+  <button type="button" data-p="base">Our base case</button>
+  <button type="button" data-p="all6">Everything lasts 6 years</button>
+  <button type="button" data-p="low">Lower margin (40%)</button>
+  <button type="button" data-p="fast">Chips obsolete in 3 years</button>
+</div>
+<p class="note">Base case: 10% required return; 60% of capex in servers lasting 6 years, 40% in buildings lasting 25; AWS's actual Q3 2026 EBITDA margin of 58.7%.</p>
 </section>
 
 <h2>How it works</h2>
-<p>This is the NPV rule from the Unit 6 case turned around. Instead of asking whether a project's cash flows beat its cost, we ask what level annual cash flow <em>C</em> over the asset's life <em>n</em> makes NPV equal zero at required return <em>r</em>:</p>
+<p>This is the NPV rule from our Unit 6 case turned around. Instead of asking whether a project's cash flows beat its cost, we ask what level annual cash flow <em>C</em> over the asset's life <em>n</em> makes NPV equal zero at required return <em>r</em>:</p>
 <p style="text-align:center;font-family:Georgia,serif;font-size:18px"><em>C</em> = <em>I</em> × <em>r</em> / (1 − (1 + <em>r</em>)<sup>−<em>n</em></sup>)</p>
-<p>That's the same calculation as a loan payment (Excel <code>=PMT(r, n, -I)</code>). Check it on a financial calculator: <code>N = 6, I/Y = 10, PV = −730, FV = 0, CPT PMT</code> → <strong>167.6</strong>. When servers and buildings have different lives, the page adds two of these annuities together.</p>
+<p>That's the same calculation as a loan payment (Excel <code>=PMT(r, n, -I)</code>). Check it on a financial calculator: <code>N = 6, I/Y = 10, PV = −590, FV = 0, CPT PMT</code> → <strong>135.5</strong>. Servers and buildings wear out at different speeds, so the page adds two of these annuities together.</p>
 <p>To turn cash flow into revenue, we assume new revenue earns an EBITDA margin <em>m</em>, taxed at 21%, with straight-line depreciation <em>D</em> as a tax shield: revenue = (<em>C</em> − 0.21 × <em>D</em>) / (<em>m</em> × 0.79).</p>
 
 <h2>Inputs, as of Q3 2026 earnings (October 2026)</h2>
-<table>
+<div class="tw"><table>
 <thead><tr><th>Company</th><th>2026 capex guidance</th><th class="n">Used</th><th>Source</th></tr></thead>
 <tbody>
 <tr><td>Amazon</td><td>about $220B, cash capex</td><td class="n">$220B</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm">Q3 2026 release (8-K)</a></td></tr>
 <tr><td>Alphabet</td><td>$195–205B</td><td class="n">$200B</td><td><a href="https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf">Q3 2026 call transcript</a></td></tr>
-<tr><td>Meta</td><td>$135–145B, includes finance lease principal</td><td class="n">$140B</td><td><a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx">Q3 2026 release</a></td></tr>
 <tr><td>Microsoft</td><td>about $170B, calendar 2026</td><td class="n">$170B</td><td><a href="https://microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">FY27 Q1 call</a></td></tr>
-<tr><th>Total</th><th></th><th class="n">$730B</th><th></th></tr>
+<tr><td>Meta</td><td>$135–145B, includes finance lease principal</td><td class="n">$140B</td><td><a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx">Q3 2026 release</a></td></tr>
 </tbody>
-</table>
-<table style="margin-top:1rem">
-<thead><tr><th>Cloud business, Q3 2026</th><th class="n">Revenue</th><th>Source</th></tr></thead>
+</table></div>
+<div class="tw"><table style="margin-top:1rem">
+<thead><tr><th>Other input</th><th class="n">Value</th><th>Source</th></tr></thead>
 <tbody>
-<tr><td>AWS</td><td class="n">$45.98B</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm">Amazon release</a></td></tr>
-<tr><td>Google Cloud</td><td class="n">$30.71B</td><td><a href="https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf">Alphabet call</a></td></tr>
-<tr><td>Azure</td><td class="n">$33.17B</td><td><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast">Microsoft release</a></td></tr>
-<tr><th>Annualized (× 4)</th><th class="n">$439B</th><th></th></tr>
+<tr><td>AWS revenue, Q3 2026</td><td class="n">$45.98B</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm">Amazon release</a></td></tr>
+<tr><td>Google Cloud revenue, Q3 2026</td><td class="n">$30.71B</td><td><a href="https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf">Alphabet call</a></td></tr>
+<tr><td>Azure revenue, Q3 2026</td><td class="n">$33.17B</td><td><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast">Microsoft release</a></td></tr>
+<tr><td>AWS EBITDA margin: ($17.77B operating income + $9.23B depreciation) ÷ $45.98B</td><td class="n">59%</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000040/amzn-20260930.htm">Amazon 10-Q, segment note</a></td></tr>
+<tr><td>Server life: Alphabet "generally" 6 yrs; Meta 5.5; Microsoft 2–6; Amazon 5–6</td><td class="n">6 yrs</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm">Alphabet</a>, <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm">Meta</a>, <a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm">Amazon</a> 10-Ks</td></tr>
+<tr><td>Servers vs. buildings: Meta's gross servers $98.0B vs. buildings $55.6B (64/36)</td><td class="n">60 / 40</td><td><a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm">Meta FY2025 10-K</a></td></tr>
 </tbody>
-</table>
+</table></div>
 
-<div class="warn"><strong>What this is not.</strong> A back-of-the-envelope model built in a week for a finance class, not a forecast or investment advice. It treats a single year's capex as one project, ignores spending in earlier and later years, and the margin, required return and server share are assumptions. Meta's AI payoff shows up in advertising, not cloud revenue. The companies define capex differently (cash vs. including finance leases; Microsoft's figure is calendar-year).</div>
+<div class="warn"><strong>What this is not.</strong> A back-of-the-envelope model built in a week for a finance class, not a forecast or investment advice. It treats one year of capex as one project and ignores spending in other years (Alphabet expects 2027 capex to rise significantly). Not all of this capex is for cloud: Amazon's includes its retail network. The companies define capex differently (cash vs. including finance leases; Microsoft's figure is calendar-year). Required return and building life are assumptions.</div>
 
 <h2>Where AI got it wrong</h2>
-<p>We built this with Claude. Early on it flagged a reported $33.2B Azure revenue figure as probably made up, because Microsoft had historically reported only Azure's growth rate. That was outdated: in October 2026 Microsoft disclosed Azure revenue in dollars for the first time, and its release shows $33,165 million. We caught it by opening Microsoft's own earnings release instead of trusting either the AI or the news articles.</p>
+<p>We built this with Claude. Early on it flagged a reported $33.2B Azure revenue figure as probably made up, because Microsoft had historically reported only Azure's growth rate. That was out of date: in October 2026 Microsoft disclosed Azure revenue in dollars for the first time, and its release shows $33,165 million. We caught it by opening Microsoft's own earnings release instead of trusting either the AI or the news coverage.</p>
 
 <footer>
 Built by Blake Joplin and [Partner] for FIN 3010 (Prof. Marcus Painter), Chaifetz School of Business, Saint Louis University. Code and model: <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026">github.com/blakedjoplin/Fin_Case_Study_FL2026</a>.
@@ -111,22 +135,29 @@ const $=id=>document.getElementById(id);
 const ann=(r,n)=>r/(1-Math.pow(1+r,-n));
 const RUN=439.4,T=0.21;
 const fmt=v=>'$'+Math.round(v).toLocaleString()+'B';
+const boxes=[...document.querySelectorAll('#cos input')];
+const PRESETS={base:{r:10,ns:6,s:60,nb:25,m:58.7},all6:{r:10,ns:6,s:100,nb:25,m:58.7},low:{r:10,ns:6,s:100,nb:25,m:40},fast:{r:10,ns:3,s:60,nb:25,m:58.7}};
 function calc(){
-  const I=+$('cap').value,r=+$('r').value/100,ns=+$('ns').value,s=+$('s').value/100,nb=+$('nb').value,m=+$('m').value/100;
-  $('capO').value='$'+I+'B';$('rO').value=(+$('r').value).toFixed(1)+'%';$('nsO').value=ns+' yrs';
-  $('sO').value=Math.round(s*100)+'%';$('nbO').value=nb+' yrs';$('mO').value=Math.round(m*100)+'%';
-  const cf=I*s*ann(r,ns)+I*(1-s)*ann(r,nb);
-  const D=I*s/ns+I*(1-s)/nb;
-  const rev=Math.max(0,(cf-T*D)/(m*(1-T)));
+  const I=boxes.filter(b=>b.checked).reduce((a,b)=>a+ +b.value,0);
+  const r=+$('r').value/100,ns=+$('ns').value,s=+$('s').value/100,nb=+$('nb').value,m=+$('m').value/100;
+  $('rO').value=(+$('r').value).toFixed(1)+'%';$('nsO').value=ns+' yrs';
+  $('sO').value=Math.round(s*100)+'%';$('nbO').value=nb+' yrs';$('mO').value=(+$('m').value).toFixed(1)+'%';
+  $('metaNote').style.display=$('meta').checked?'block':'none';
+  const cf=I?I*s*ann(r,ns)+I*(1-s)*ann(r,nb):0;
+  const D=I?I*s/ns+I*(1-s)/nb:0;
+  const rev=I?Math.max(0,(cf-T*D)/(m*(1-T))):0;
   $('cfO').textContent=fmt(cf);
-  $('cfS').textContent='for '+(s>0?ns:nb)+' years, so that NPV = 0';
   $('revO').textContent=fmt(rev);
-  $('revS').textContent=Math.round(rev/RUN*100)+'% of AWS + Google Cloud + Azure today';
-  const max=Math.max(RUN,rev)*1.18;
-  $('b1').style.width=(RUN/max*100)+'%';$('b1t').textContent=fmt(RUN);$('b1t').style.left='100%';
-  $('b2').style.width=(rev/max*100)+'%';$('b2t').textContent=fmt(rev);$('b2t').style.left='100%';
+  $('cfS').textContent=I?'on '+fmt(I)+' of capex, so that NPV = 0':'Pick at least one company';
+  $('revS').textContent=I?Math.round(rev/RUN*100)+'% of AWS + Google Cloud + Azure today':'';
+  const max=Math.max(RUN,rev)*1.2;
+  $('b1').style.width=(RUN/max*100)+'%';$('b1t').textContent=fmt(RUN);
+  $('b2').style.width=(rev/max*100)+'%';$('b2t').textContent=fmt(rev);
 }
-['cap','r','ns','s','nb','m'].forEach(id=>$(id).addEventListener('input',calc));
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{
+  const p=PRESETS[b.dataset.p];for(const k in p)$(k).value=p[k];calc();
+}));
+[...boxes,...['r','ns','s','nb','m'].map($)].forEach(el=>el.addEventListener('input',calc));
 calc();
 </script>
 </body>
