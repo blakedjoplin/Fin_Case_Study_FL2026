@@ -6,14 +6,26 @@ life, makes NPV = 0 on ~$730B of 2026 capex?
     CF* = I * r / (1 - (1 + r) ** -n)        (same as Excel =PMT(r, n, -I))
 
 Run:  python model/breakeven.py
-Inputs are DRAFT leads (as of Q3 2026 earnings, Oct 2026) until each one is
-verified against the companies' own filings.
+Inputs verified against company filings and call transcripts, as of Q3 2026
+earnings (Oct 21-29, 2026). See resources/sources.md.
 """
 
-CAPEX_B = 730.0          # $B, sum of 2026 guidance midpoints (draft)
+# 2026 capex guidance, $B (midpoints). Definitions differ by company.
+CAPEX_GUIDANCE_B = {
+    "Amazon": 220.0,     # "approximately $220 billion" cash capex, Q3 2026 release (8-K Ex. 99.1)
+    "Alphabet": 200.0,   # "$195-$205 billion", CFO on Q3 2026 call
+    "Meta": 140.0,       # "$135-145 billion" incl. finance lease principal, Q3 2026 release
+    "Microsoft": 170.0,  # "approximately $170 billion" CALENDAR 2026, CFO on FY27 Q1 call
+}
+CAPEX_B = sum(CAPEX_GUIDANCE_B.values())   # 730.0
+
+# Q3 2026 cloud revenue, $B (quarter), from each company's release
+CLOUD_REV_Q3_B = {"AWS": 45.984, "Google Cloud": 30.709, "Azure": 33.165}
+CLOUD_RUN_RATE_B = 4 * sum(CLOUD_REV_Q3_B.values())   # ~439.4
+
 TAX = 0.21               # US federal statutory rate
 BUILDING_LIFE = 25       # years, assumption
-SERVER_SHARE = 0.60      # share of capex in servers/chips, assumption (needs a source)
+SERVER_SHARE = 0.60      # share of capex in servers/chips, ASSUMPTION (no company discloses it)
 
 
 def breakeven_cf(capex: float, r: float, n: float) -> float:
@@ -62,7 +74,10 @@ def main() -> None:
 
     print("\nIncremental revenue needed per year (10%, 6y, straight-line dep)")
     for m in (0.40, 0.50, 0.60):
-        print(f"EBITDA margin {m:.0%}: ${revenue_needed(base, CAPEX_B, 6, m):.1f}B")
+        rev = revenue_needed(base, CAPEX_B, 6, m)
+        print(f"EBITDA margin {m:.0%}: ${rev:.1f}B  "
+              f"({rev / CLOUD_RUN_RATE_B:.0%} of today's AWS+Google Cloud+Azure run rate)")
+    print(f"\nAWS + Google Cloud + Azure, Q3 2026 x 4: ${CLOUD_RUN_RATE_B:.1f}B")
 
 
 if __name__ == "__main__":
