@@ -10,6 +10,12 @@ Every input was checked in the company's own document (verified Nov 30, 2026).
 | Microsoft | ~$170B, calendar 2026 | [FY27 Q1 call](https://microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1) |
 | Meta | $135–145B incl. finance lease principal | [Q3 2026 release](https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx) |
 
+## 2025 actual capex (for the multi-year view)
+- Amazon $131,819M purchases of property and equipment: [Q4 2025 release](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx)
+- Alphabet $91.4B capital expenditures: [FY2025 10-K, MD&A](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)
+- Microsoft calendar 2025, incl. finance leases, as given by the CFO on quarterly calls: Jan–Mar $21.4B, Apr–Jun $24.2B, Jul–Sep $34.9B, Oct–Dec $37.5B = $118.0B (as reported by CIO Dive, GeekWire, Converge Digest and Yahoo Finance call summaries)
+- 2027: no guidance yet; Alphabet expects capex to "increase significantly" (Q3 2026 call). Model assumes flat by default.
+
 ## Cloud revenue, Q3 2026
 - AWS $45,984M, operating income $17,773M, D&A $9,230M: [Amazon 10-Q](https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000040/amzn-20260930.htm)
 - Google Cloud $30.7B: [Alphabet Q3 call](https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf)

@@ -7,13 +7,15 @@ compared with AWS, Google Cloud and Azure revenue.
 
 Project notes, logs and planning live in a separate Obsidian vault, not in this repo.
 
+> **Disclaimer.** A back-of-the-envelope model built in a week for a finance class, not a forecast or investment advice. Each year's capex is treated as a project that starts earning the following year; 2027 spending is an assumption and the model stops at three years of spending. Not all of this capex is for cloud (Amazon's includes its retail network). Companies define capex differently (cash vs. including finance leases; Microsoft's figures are calendar-year). The EBITDA margin is AWS's current average applied to new revenue; required return and building life are assumptions.
+
 ## Contents
 | Path | What |
 |---|---|
 | `docs/index.html` | Public break-even calculator (GitHub Pages): https://blakedjoplin.github.io/Fin_Case_Study_FL2026/ |
 | `model/breakeven.py` | Break-even cash flow model with verified inputs: scenario tables, blended lives, NPV check, revenue needed |
 | `model/charts.py` | Renders the LinkedIn images in `assets/` (needs matplotlib) |
-| `assets/` | `hero-revenue-needed.png` (wide), `hero-revenue-needed-portrait.png` (LinkedIn 1080×1350), `heatmap-life-vs-return.png`, `calculator-demo.gif` |
+| `assets/` | `multiyear-revenue-needed.png` (2025–27 stacked), `hero-revenue-needed.png` (wide), `hero-revenue-needed-portrait.png` (LinkedIn 1080×1350), `heatmap-life-vs-return.png`, `calculator-demo.gif` |
 | `concepts/concepts-sketch.html` | Early sketches of the three deliverable concepts (open in a browser) |
 | `resources/sources.md` | Public data sources used to verify every input |
 

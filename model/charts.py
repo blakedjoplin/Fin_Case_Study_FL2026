@@ -126,7 +126,48 @@ def heatmap() -> None:
     plt.close(fig)
 
 
+def multiyear_chart() -> None:
+    from breakeven import multi_year, VINTAGES, CAPEX_2025_B
+    data = multi_year()
+    years = list(data)
+    shades = {2025: "#b5d4f4", 2026: "#2a78d6", 2027: "#0c447c"}
+    labels = {2025: f"2025 spending (${CAPEX_2025_B['total']:.0f}B, actual)",
+              2026: f"2026 spending (${CLOUD_CAPEX_B:.0f}B, guidance)",
+              2027: f"2027 spending (${CLOUD_CAPEX_B:.0f}B, assumed flat)"}
+    fig, ax = plt.subplots(figsize=(8, 5.4), dpi=200)
+    fig.subplots_adjust(left=0.1, right=0.97, top=0.73, bottom=0.23)
+    bottom = [0.0] * len(years)
+    for v in VINTAGES:
+        vals = [data[y][v] for y in years]
+        ax.bar([str(y) for y in years], vals, bottom=bottom, color=shades[v], width=0.62,
+               label=labels[v], edgecolor="white", linewidth=1)
+        bottom = [b + x for b, x in zip(bottom, vals)]
+    for i, tot in enumerate(bottom):
+        ax.text(i, tot + 8, f"${tot:.0f}B", ha="center", fontsize=8, color=INK, fontweight="bold")
+    ax.axhline(CLOUD_RUN_RATE_B, color=MUTED, lw=1.2, ls="--",
+               label=f"AWS + Google Cloud + Azure revenue today (${CLOUD_RUN_RATE_B:.0f}B)")
+    ax.set_ylim(0, 620)
+    ax.yaxis.set_major_formatter(lambda v, _: f"${v:.0f}B")
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.tick_params(length=0, labelsize=8.5)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=2, frameon=False, fontsize=7.5)
+    peak = max(bottom)
+    fig.text(0.04, 0.95, f"Stack three years of spending and the need\npeaks at ${peak:.0f}B of revenue a year (2028–31)",
+             fontsize=14, fontweight="bold", va="top")
+    fig.text(0.04, 0.82, "Revenue Amazon, Alphabet and Microsoft's 2025–27 capex must produce each year to break even "
+             "(10% return,\n65% servers lasting 6 yrs, 35% buildings lasting 25 yrs, AWS's 58.7% margin). "
+             "Each year's spending starts earning the next year.", fontsize=8, color=MUTED, va="top")
+    fig.text(0.04, 0.03, CREDIT + " · " + SOURCES, fontsize=7, color=MUTED)
+    fig.savefig(OUT / "multiyear-revenue-needed.png", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    multiyear_chart()
     hero_wide()
     hero_portrait()
     heatmap()

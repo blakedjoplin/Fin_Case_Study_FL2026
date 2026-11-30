@@ -112,6 +112,51 @@ def main() -> None:
     all_cf = breakeven_cf(CAPEX_B, 0.10, 6)
     print(f"\nAll four (${CAPEX_B:.0f}B), 10%, 6 yrs: ${all_cf:.1f}B/yr cash flow")
 
+    print(f"\nMore than one year: 2025 actual ${CAPEX_2025_B['total']:.1f}B, 2026 ${CLOUD_CAPEX_B:.0f}B, "
+          f"2027 = 2026 (flat, assumption)")
+    by_year = multi_year()
+    print("year   " + "  ".join(f"{v:>6}" for v in VINTAGES) + "   total  % of today")
+    for y, parts in by_year.items():
+        tot = sum(parts.values())
+        print(f"{y}  " + "  ".join(f"{parts[v]:6.1f}" for v in VINTAGES) + f"  {tot:6.1f}  {tot / CLOUD_RUN_RATE_B:5.0%}")
+    peak_y = max(by_year, key=lambda y: sum(by_year[y].values()))
+    print(f"Peak: ${sum(by_year[peak_y].values()):.0f}B in {peak_y}")
+
+
+# ---- More than one year ---------------------------------------------------
+# Calendar-2025 actual capex, $B
+CAPEX_2025_B = {
+    "Amazon": 131.819,   # purchases of property and equipment, FY2025 (Q4 2025 release cash flow statement)
+    "Alphabet": 91.4,    # FY2025 10-K, MD&A: capital expenditures $91.4B
+    "Microsoft": 118.0,  # CY2025 incl. finance leases, CFO on calls: 21.4 + 24.2 + 34.9 + 37.5
+}
+CAPEX_2025_B["total"] = sum(CAPEX_2025_B.values())   # ~341.2
+VINTAGES = (2025, 2026, 2027)
+
+
+def vintage_revenue(capex: float, years_since: int, r: float = REQUIRED_RETURN,
+                    server_life: float = SERVER_LIFE, server_share: float = SERVER_SHARE,
+                    building_life: float = BUILDING_LIFE, margin: float = AWS_EBITDA_MARGIN) -> float:
+    """Revenue a vintage must produce in its k-th year of service (k = 1, 2, ...)."""
+    if years_since < 1 or capex <= 0:
+        return 0.0
+    srv, bld = capex * server_share, capex * (1 - server_share)
+    cf = dep = 0.0
+    if years_since <= server_life:
+        cf += breakeven_cf(srv, r, server_life)
+        dep += srv / server_life
+    if years_since <= building_life:
+        cf += breakeven_cf(bld, r, building_life)
+        dep += bld / building_life
+    return max(0.0, revenue_needed(cf, dep, margin)) if cf else 0.0
+
+
+def multi_year(capex_by_vintage: dict | None = None, first: int = 2026, last: int = 2035, **kw) -> dict:
+    """Revenue needed in each calendar year, by vintage. Each year's spending starts earning the next year."""
+    capex_by_vintage = capex_by_vintage or {2025: CAPEX_2025_B["total"], 2026: CLOUD_CAPEX_B, 2027: CLOUD_CAPEX_B}
+    return {y: {v: vintage_revenue(c, y - v, **kw) for v, c in capex_by_vintage.items()}
+            for y in range(first, last + 1)}
+
 
 if __name__ == "__main__":
     main()
