@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conclusion: is Big Tech's AI build-out worth it?</title>
+<meta name="description" content="What our break-even model says about whether Amazon, Alphabet and Microsoft's 2025–29 capex is worth it. Produced with AI.">
+<meta property="og:title" content="Is Big Tech's AI build-out worth it?">
+<meta property="og:description" content="Only if cloud revenue keeps growing at least ~31% a year through 2030. Produced with AI from our verified model.">
+<meta property="og:image" content="https://blakedjoplin.github.io/Fin_Case_Study_FL2026/conclusion-growth-needed.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#1f1f1e;--ink2:#52514e;--muted:#6b6a65;--line:#e1e0d9;--bg:#fafaf8;--card:#fff;--tile:#f1efe8;--blue:#2a78d6;--blue-bg:#e6f1fb;--blue-ink:#0c447c;--green:#0b7a0b;--red:#b42727;--r:10px}
+@media (prefers-color-scheme:dark){:root{--ink:#f0efec;--ink2:#c3c2b7;--muted:#9a9890;--line:#2c2c2a;--bg:#151515;--card:#1f1f1f;--tile:#2a2a28;--blue:#3987e5;--blue-bg:#0c2a4a;--blue-ink:#b5d4f4;--green:#5cc35c;--red:#ef7a7a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:2rem 1.25rem 3rem}
+a{color:var(--blue)}
+h1{font-size:30px;line-height:1.2;margin:.5rem 0 .75rem;font-weight:700}
+h2{font-size:19px;margin:2.25rem 0 .6rem;font-weight:650}
+.note{font-size:13px;color:var(--muted)}
+.ai{display:flex;gap:12px;align-items:flex-start;background:var(--blue-bg);color:var(--blue-ink);border-radius:var(--r);padding:.85rem 1rem;font-size:14.5px;margin:1rem 0 1.5rem}
+.ai b{font-weight:650}
+.ai .tag{flex:none;font-size:12px;font-weight:700;letter-spacing:.02em;border:1.5px solid currentColor;border-radius:6px;padding:1px 7px;margin-top:2px}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.4rem;margin:1rem 0}
+.verdict .k{font-size:13px;color:var(--ink2);margin-bottom:.25rem}
+.verdict .v{font:600 26px/1.25 Georgia,"Times New Roman",serif;margin:0 0 .5rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:1rem 0}
+.tile{background:var(--tile);border-radius:var(--r);padding:.9rem 1rem}
+.tile .k{font-size:13px;color:var(--ink2)}
+.tile .v{font:600 30px/1.15 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums lining-nums}
+.tile .s{font-size:12.5px;color:var(--muted)}
+img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;margin:.5rem 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.col h3{font-size:16px;margin:0 0 .5rem}
+.col.for h3{color:var(--green)} .col.against h3{color:var(--red)}
+.col ul{margin:0;padding-left:1.1rem} .col li{margin:.4rem 0;font-size:15px}
+.fine{font-size:12px;line-height:1.55;color:var(--muted);margin-top:2rem}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (max-width:560px){h1{font-size:25px}.verdict .v{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<p class="note"><a href="./">← Back to the break-even calculator</a> · FIN 3010 · Saint Louis University · Fall 2026</p>
+<h1>Conclusion: is Big Tech's AI build-out worth it?</h1>
+
+<div class="ai" role="note"><span class="tag">AI</span><div><b>Produced with AI.</b> This conclusion was written by Claude, Anthropic's AI model, from our break-even model and the company filings we verified. Every number can be reproduced from the <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026">code</a>; the judgment is a summary of what those numbers imply, not a forecast or investment advice.</div></div>
+
+<section class="verdict" aria-label="Short answer">
+<div class="k">Short answer</div>
+<p class="v">Probably worth it, if today's growth lasts. But it's a bet with little room for error.</p>
+<p style="margin:0">Amazon, Alphabet and Microsoft's 2025–29 spending breaks even only if their clouds keep growing at least <strong>~31% a year through 2030</strong>. Over the past year they grew <strong>56%</strong>. Lower margins or faster-aging chips would push the bar above even that.</p>
+</section>
+
+<div class="tiles">
+  <div class="tile"><div class="k">Capex, 2025–29</div><div class="v">$2.7T</div><div class="s">2025 actual, 2026 guidance, then flat</div></div>
+  <div class="tile"><div class="k">Peak new revenue needed</div><div class="v">$944B</div><div class="s">a year in 2030–31</div></div>
+  <div class="tile"><div class="k">Growth needed</div><div class="v">≥31%</div><div class="s">a year, AWS + Google Cloud + Azure</div></div>
+  <div class="tile"><div class="k">Growth, past year</div><div class="v">56%</div><div class="s">Q3 2026 vs. Q3 2025</div></div>
+</div>
+
+<h2>The test</h2>
+<p>Our calculator shows how much new revenue each year's spending needs to reach an NPV of zero at a 10% required return. Stacking five years of spending, that need peaks at about $944 billion a year in 2030–31. The three clouds already earned about $226 billion in 2024 from older data centers, so by 2030 they'd need roughly <strong>$1.17 trillion</strong> of revenue a year. They're at about $439 billion today.</p>
+<p>The question becomes: how fast must revenue grow to stay ahead of that need every year? The answer is about <strong>31% a year</strong>. The tightest year is 2028, when three years of servers are paying off at once.</p>
+<img src="conclusion-growth-needed.png" alt="Bar chart: growth needed is 31% in the base case, 27% at an 8% required return, 35% at 12%, 36% if capex grows 20% a year, 60% if new revenue earns a 40% margin, and 66% if chips last 3 years; actual growth over the past year was 56%." width="1600" height="1080">
+
+<h2>Evidence on both sides</h2>
+<div class="two">
+<div class="col for"><h3>Why it could be worth it</h3><ul>
+<li><b>Growth is well above the bar.</b> In Q3 2026, AWS grew 39%, Google Cloud 103% and Azure 48%; combined, 56%.</li>
+<li><b>Revenue is already contracted.</b> Google Cloud's backlog was reported at $561 billion; Microsoft's commercial backlog was $677 billion, up 73%.</li>
+<li><b>Demand exceeds supply.</b> Microsoft's CFO said delayed third-party capacity, not weak demand, held back its spending, and that demand still exceeds supply; Alphabet has said it expects to stay supply-constrained.</li>
+<li><b>Margins are rising.</b> Google Cloud's operating margin rose to 36.2% from 23.7% a year earlier; AWS's EBITDA margin is about 59%.</li>
+</ul></div>
+<div class="col against"><h3>Why it might not be</h3><ul>
+<li><b>Little room for error.</b> If new AI revenue earns a 40% margin instead of AWS's 59%, the bar rises to 60% growth a year, above today's pace. If chips are obsolete in 3 years, it's 66%.</li>
+<li><b>Spending keeps rising.</b> Alphabet expects 2027 capex to "increase significantly." If capex grows 20% a year instead of staying flat, the bar rises to 36%.</li>
+<li><b>Concentration.</b> Microsoft's backlog grew 84% in fiscal 2026 but only 25% excluding OpenAI, so a large share depends on one customer.</li>
+<li><b>Cash is tight now.</b> In Q3 2026, Alphabet's free cash flow was about −$9.1 billion and Meta's −$2.1 billion; Amazon's trailing-12-month free cash flow was an outflow of $42.4 billion.</li>
+</ul></div>
+</div>
+
+<h2>What would change the answer</h2>
+<ul>
+<li><b>Cloud growth slowing toward 30%.</b> At 25% a year, revenue falls short of the need from 2027 to 2030.</li>
+<li><b>2027 guidance in January.</b> Every extra $100 billion a year of capex raises the bar.</li>
+<li><b>Server lives getting shorter.</b> Amazon already cut some servers from six years to five. Shorter lives are the single biggest risk in our model.</li>
+<li><b>Backlog turning into revenue.</b> Contracted revenue only counts once it's delivered and paid for.</li>
+</ul>
+
+<p class="fine"><strong>Produced with AI.</strong> Written by Claude (Anthropic) from our model; numbers verified against company filings and calls as of October 2026 and independently re-checked, including on a BA II Plus emulator. <strong>Assumptions:</strong> 10% required return; 65% of capex in servers lasting 6 years and 35% in buildings lasting 25 years; AWS's ~59% EBITDA margin on new revenue; 21% tax; capex flat at the 2026 level for 2027–29; revenue from pre-2025 data centers stays at its 2024 level (AWS $107.6B, Google Cloud $43.3B, Azure approximated by its July 2024–June 2025 total of about $75B). The test asks cloud revenue alone to pay back all capex, although some of it also serves Amazon's retail network and Google's other businesses, so it leans toward "harder to justify." Meta is excluded because its AI payoff shows up in advertising. Back-of-the-envelope, built in a week for a finance class; not a forecast or investment advice.</p>
+
+<footer>
+Built by Blake Joplin and [Partner] for FIN 3010 (Prof. Marcus Painter), Chaifetz School of Business, Saint Louis University. <a href="./">Calculator</a> · <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026">Code and model</a>.
+</footer>
+</main>
+</body>
+</html>

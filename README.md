@@ -13,6 +13,7 @@ Project notes, logs and planning live in a separate Obsidian vault, not in this 
 | Path | What |
 |---|---|
 | `docs/index.html` | Public break-even calculator (GitHub Pages): https://blakedjoplin.github.io/Fin_Case_Study_FL2026/ |
+| `docs/conclusion.html` | Conclusion: is it worth it? (produced with AI): https://blakedjoplin.github.io/Fin_Case_Study_FL2026/conclusion.html |
 | `model/breakeven.py` | Break-even cash flow model with verified inputs: scenario tables, blended lives, NPV check, revenue needed |
 | `model/charts.py` | Renders the LinkedIn images in `assets/` (needs matplotlib) |
 | `assets/ba-ii-plus-check/` | BA II Plus emulator screenshots confirming 135.47, 88.05 and 22.75 |

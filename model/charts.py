@@ -23,7 +23,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 OUT.mkdir(exist_ok=True)
 
 INK, MUTED, GRID = "#1f1f1e", "#6b6a65", "#e1e0d9"
-BLUE, BLUE_LIGHT, GRAY = "#2a78d6", "#85b7eb", "#b4b2a9"
+BLUE, BLUE_LIGHT, GRAY, RED = "#2a78d6", "#85b7eb", "#b4b2a9", "#d03b3b"
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK, "axes.labelcolor": MUTED,
                      "xtick.color": MUTED, "ytick.color": INK, "text.parse_math": False})
 
@@ -172,7 +172,48 @@ def multiyear_chart() -> None:
     plt.close(fig)
 
 
+def conclusion_chart() -> None:
+    from breakeven import growth_needed, default_vintages, CURRENT_GROWTH
+    rows = [
+        ("Base case\n(10%, 6-yr servers, AWS margin)", growth_needed()[0]),
+        ("8% required return", growth_needed(r=0.08)[0]),
+        ("12% required return", growth_needed(r=0.12)[0]),
+        ("Capex keeps growing 20% a year", growth_needed(default_vintages(growth=0.20))[0]),
+        ("New revenue earns a 40% margin", growth_needed(margin=0.40)[0]),
+        ("Chips obsolete in 3 years", growth_needed(server_life=3)[0]),
+    ][::-1]
+    fig, ax = plt.subplots(figsize=(8, 5.4), dpi=200)
+    fig.subplots_adjust(left=0.37, right=0.95, top=0.72, bottom=0.16)
+    vals = [v * 100 for _, v in rows]
+    cols = [RED if v > CURRENT_GROWTH * 100 else BLUE for v in vals]
+    bars = ax.barh([l for l, _ in rows], vals, color=cols, height=0.58)
+    for b, v in zip(bars, vals):
+        ax.text(v + 1, b.get_y() + b.get_height() / 2, f"{v:.0f}%", va="center", fontsize=10, fontweight="bold", color=INK)
+    ax.axvline(CURRENT_GROWTH * 100, color=INK, lw=1.4, ls="--")
+    ax.text(CURRENT_GROWTH * 100 - 0.8, len(rows) - 0.45, f"Actual growth, past year: {CURRENT_GROWTH:.0%}",
+            fontsize=8.5, color=INK, va="bottom", ha="right")
+    ax.set_xlim(0, 80)
+    ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.tick_params(axis="y", length=0, labelsize=9)
+    ax.tick_params(axis="x", labelsize=8.5)
+    fig.text(0.04, 0.95, "Is it worth it? Only if cloud revenue keeps\ngrowing at least ~31% a year through 2030",
+             fontsize=14, fontweight="bold", va="top")
+    fig.text(0.04, 0.82, "Lowest yearly growth in AWS + Google Cloud + Azure revenue that covers 2025–29 capex ($2.7T) at NPV = 0.\n"
+             "Blue: below today's growth. Red: above it.", fontsize=8, color=MUTED, va="top")
+    fig.text(0.04, 0.075, "Produced with AI (Claude) from our model. Back-of-the-envelope, not a forecast or investment advice.",
+             fontsize=7, color=MUTED)
+    fig.text(0.04, 0.04, CREDIT + " · " + SOURCES, fontsize=7, color=MUTED)
+    fig.savefig(OUT / "conclusion-growth-needed.png", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    conclusion_chart()
     multiyear_chart()
     hero_wide()
     hero_portrait()

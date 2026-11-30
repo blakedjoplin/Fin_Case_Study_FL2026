@@ -171,5 +171,35 @@ def multi_year(capex_by_vintage: dict | None = None, first: int = 2026, last: in
             for y in range(first, last + 1)}
 
 
+# ---- Conclusion: is it worth it? -------------------------------------------
+# Revenue the three clouds already earned before this build-out (2024):
+BASE_2024_B = {
+    "AWS": 107.6,          # Amazon Q4 2024 release: AWS segment sales $107.6B
+    "Google Cloud": 43.3,  # Alphabet 2024 (as reported)
+    "Azure": 75.0,         # Microsoft FY25 (Jul 2024-Jun 2025): "Azure surpassed $75 billion" - slightly high for CY2024
+}
+# Year-ago quarter (Q3 2025): AWS $33,006M (Amazon 10-Q), Google Cloud ~$15.2B (Alphabet), Azure $22,384M (Microsoft release)
+CLOUD_REV_Q3_2025_B = {"AWS": 33.006, "Google Cloud": 15.2, "Azure": 22.384}
+CURRENT_GROWTH = CLOUD_RUN_RATE_B / (4 * sum(CLOUD_REV_Q3_2025_B.values())) - 1     # ~55.6%
+
+
+def growth_needed(vint: dict | None = None, **kw) -> tuple[float, int]:
+    """Lowest constant annual growth in AWS+GC+Azure revenue (from today's run rate, 2026)
+    that covers pre-2025 revenue plus the new revenue every vintage needs, in every year.
+    Assumes revenue from pre-2025 data centers stays at its 2024 level."""
+    base = sum(BASE_2024_B.values())
+    need = {y: sum(p.values()) for y, p in multi_year(vint or default_vintages(), **kw).items()}
+    rates = {y: ((base + need[y]) / CLOUD_RUN_RATE_B) ** (1 / (y - 2026)) - 1 for y in need if y > 2026}
+    y = max(rates, key=rates.get)
+    return rates[y], y
+
+
 if __name__ == "__main__":
     main()
+    g, y = growth_needed()
+    print(f"\nWorth it? Base case needs AWS+GC+Azure to grow >= {g:.1%}/yr (binding year {y}); "
+          f"they grew {CURRENT_GROWTH:.1%} over the past year.")
+    for label, kw in [("40% margin", {"margin": 0.40}), ("chips last 3 yrs", {"server_life": 3}),
+                      ("8% required return", {"r": 0.08}), ("12% required return", {"r": 0.12})]:
+        print(f"  {label:<20} {growth_needed(**kw)[0]:.1%}")
+    print(f"  {'capex +20%/yr':<20} {growth_needed(default_vintages(growth=0.20))[0]:.1%}")
