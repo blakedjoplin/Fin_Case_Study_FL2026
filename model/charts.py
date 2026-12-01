@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from breakeven import (CLOUD_CAPEX_B, CLOUD_RUN_RATE_B, AWS_EBITDA_MARGIN,  # noqa: E402
                        breakeven_cf, scenarios)
 
-PARTNER = "[Partner]"
+PARTNER = "Gianni"   # add last name when known
 OUT = Path(__file__).resolve().parent.parent / "assets"
 OUT.mkdir(exist_ok=True)
 
