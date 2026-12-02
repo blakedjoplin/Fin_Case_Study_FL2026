@@ -49,6 +49,10 @@ a{color:var(--blue)}
 code{font-size:13.5px;background:var(--tile);padding:1px 5px;border-radius:5px}
 footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .tw{overflow-x:auto}
+.exp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:1rem 0 .25rem}
+.exp button{font:inherit;font-size:14px;font-weight:600;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+.exp button:hover{filter:brightness(1.08)}
+.exp a{font-size:14px}
 .mychart{position:relative;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;align-items:end;height:230px;margin:1.5rem 0 .25rem;border-bottom:1px solid var(--line)}
 .mycol{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;position:relative}
 .mycol .seg{width:100%;transition:height .15s}
@@ -102,6 +106,11 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
   <button type="button" data-p="all6">Everything lasts 6 years</button>
   <button type="button" data-p="low">Lower margin (40%)</button>
   <button type="button" data-p="fast">Chips obsolete in 3 years</button>
+</div>
+<div class="exp">
+  <button type="button" id="exportBtn">Export my numbers to Excel</button>
+  <a href="fin-case-model.xlsx" download>Download the full Excel model (live formulas)</a>
+  <span class="note" id="exportMsg" role="status"></span>
 </div>
 <p class="note">Base case: 10% required return; 65% of capex in servers lasting 6 years, 35% in buildings lasting 25 (Alphabet's Q3 split); AWS's Q3 2026 EBITDA margin of 58.7%, which we calculated from Amazon's filings and apply to the new revenue.</p>
 </section>
@@ -239,6 +248,58 @@ document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('clic
 [...boxes,...['r','ns','s','nb','m','lastv','gr','inc25'].map($)].forEach(el=>el.addEventListener('input',calc));
 calc();
 addEventListener('resize',multi);
+const BASE2024=225.9, CUR_GROWTH=439.4/(4*(33.006+15.2+22.384))-1, XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=XLSX_URL;sc.onload=ok;sc.onerror=()=>no(new Error('load'));document.head.appendChild(sc);});}
+const r1=v=>Math.round(v*10)/10, p1=v=>Math.round(v*1000)/1000;
+function snapshot(){
+  const r=+$('r').value/100,ns=+$('ns').value,s=+$('s').value/100,nb=+$('nb').value,m=+$('m').value/100;
+  const last=+$('lastv').value,g=+$('gr').value/100;
+  const cos=boxes.map(b=>({name:b.parentElement.textContent.trim().split(' $')[0],capex:+b.value,on:b.checked}));
+  const I=cos.filter(c=>c.on).reduce((a,c)=>a+c.capex,0);
+  const cf=I?I*s*ann(r,ns)+I*(1-s)*ann(r,nb):0, D=I?I*s/ns+I*(1-s)/nb:0;
+  const rev=I?Math.max(0,(cf-T*D)/(m*(1-T))):0;
+  const vint={};if($('inc25').checked)vint[2025]=CAPEX25;vint[2026]=CLOUD26;
+  for(let y=2027;y<=last;y++)vint[y]=CLOUD26*Math.pow(1+g,y-2026);
+  const vs=Object.keys(vint).map(Number).sort();
+  const rows=YEARS.map(y=>{const p={};vs.forEach(v=>p[v]=vrev(vint[v],y-v,r,ns,s,nb,m));return p;});
+  const tots=rows.map(p=>Object.values(p).reduce((a,b)=>a+b,0));
+  const test=YEARS.slice(1).map((y,i)=>{const need=tots[i+1],req=BASE2024+need;return {y,need,req,g:Math.pow(req/RUN,1/(y-2026))-1};});
+  const bar=test.reduce((a,t)=>t.g>a.g?t:a,test[0]);
+  return {r,ns,s,nb,m,last,g,cos,I,cf,D,rev,vint,vs,rows,tots,test,bar};
+}
+async function exportXlsx(){
+  const msg=$('exportMsg');msg.textContent='Building your file…';
+  try{await loadXLSX();}catch(e){msg.textContent="Couldn't load the Excel library. Try the full model download instead.";return;}
+  const S=snapshot(),wb=XLSX.utils.book_new(),today=new Date().toISOString().slice(0,10);
+  const note='Back-of-the-envelope model for a finance class (FIN 3010, SLU). Not a forecast or investment advice. Inputs as of Q3 2026 earnings (Oct 2026).';
+  const a1=[['What would AI data centers have to earn? — your scenario'],['Exported',today],['Source','https://blakedjoplin.github.io/Fin_Case_Study_FL2026/'],[note],[],
+    ['2026 capex ($B)','Amount','Included?'],...S.cos.map(c=>[c.name,c.capex,c.on?'yes':'no']),['Total included',S.I],[],
+    ['Assumption','Value'],['Required return',p1(S.r)],['Server and chip life (years)',S.ns],['Share of capex in servers and chips',p1(S.s)],
+    ['Building and power life (years)',S.nb],['EBITDA margin on new revenue',p1(S.m)],['Tax rate',T],
+    ['Years of spending (last year)',S.last],['Capex growth per year after 2026',p1(S.g)],['Include 2025 spending',$('inc25').checked?'yes':'no'],
+    [],['Reference','Value'],['AWS + Google Cloud + Azure run rate ($B, Q3 2026 x 4)',RUN],['Growth over the past year',p1(CUR_GROWTH)],['2024 revenue base ($B)',BASE2024]];
+  const a2=[['One year: 2026 capex as one project'],[],['Metric','Value'],['Capex in this scenario ($B)',r1(S.I)],
+    ['After-tax cash flow needed per year ($B), years 1-'+S.ns,r1(S.cf)],['Straight-line depreciation ($B/yr)',r1(S.D)],
+    ['New revenue needed per year ($B)',r1(S.rev)],["As a share of today's three clouds",p1(S.rev/RUN)],[],
+    ['Formula','Cash flow = I x r / (1 - (1 + r)^-n), same as Excel =PMT(r, n, -I); revenue = (cash flow - tax x depreciation) / (margin x (1 - tax))']];
+  const a3=[['Multi-year: new revenue each year of spending needs ($B)'],[],['Vintage',...S.vs,'Total'],['Capex ($B)',...S.vs.map(v=>r1(S.vint[v])),r1(S.vs.reduce((a,v)=>a+S.vint[v],0))],[],
+    ['Calendar year',...S.vs.map(v=>v+' spending'),'Total',"% of today"],...YEARS.map((y,i)=>[y,...S.vs.map(v=>r1(S.rows[i][v])),r1(S.tots[i]),p1(S.tots[i]/RUN)])];
+  const a4=[['Worth it test: growth AWS + Google Cloud + Azure need'],[],['Calendar year','New revenue needed ($B)','Required total ($B)','Growth needed per year'],
+    ...S.test.map(t=>[t.y,r1(t.need),r1(t.req),p1(t.g)]),[],['Growth needed per year (the bar)',p1(S.bar.g)],['Tightest year',S.bar.y],
+    ['Actual growth, past year',p1(CUR_GROWTH)],['Verdict',CUR_GROWTH>=S.bar.g?"Clears the bar at today's growth":"Falls short at today's growth"],[],
+    ['Note','Required total = 2024 base (older data centers) + new revenue needed. Growth needed = constant yearly growth from today\'s run rate that reaches it.']];
+  const add=(aoa,name,widths,pctCols=[],pctRows=null)=>{const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=widths.map(w=>({wch:w}));
+    Object.keys(ws).forEach(k=>{if(k[0]==='!')return;const c=ws[k];if(typeof c.v!=='number')return;const {c:col,r:row}=XLSX.utils.decode_cell(k);
+      if(pctRows?pctRows(row,col,aoa):pctCols.includes(col))c.z='0.0%';});XLSX.utils.book_append_sheet(wb,ws,name);};
+  add(a1,'Your assumptions',[52,14,10],[],(row,col,aoa)=>col===1&&/return|share|margin|Tax|growth|Growth/.test(String(aoa[row][0])));
+  add(a2,'One year',[52,100],[],(row,col,aoa)=>col===1&&/share/.test(String(aoa[row][0])));
+  add(a3,'Multi-year',[18,...S.vs.map(()=>15),12,11],[],(row,col,aoa)=>col===S.vs.length+2&&row>5);
+  add(a4,'Worth it test',[34,22,20,22],[],(row,col,aoa)=>(col===3&&row>2&&row<3+S.test.length)||(col===1&&/growth|Growth/.test(String(aoa[row][0]))));
+  XLSX.writeFile(wb,'ai-capex-breakeven-'+today+'.xlsx');
+  msg.textContent='Downloaded.';
+}
+$('exportBtn').addEventListener('click',exportXlsx);
+
 </script>
 </body>
 </html>

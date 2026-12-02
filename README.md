@@ -15,6 +15,8 @@ Project notes, logs and planning live in a separate Obsidian vault, not in this 
 | `docs/index.html` | Public break-even calculator (GitHub Pages): https://blakedjoplin.github.io/Fin_Case_Study_FL2026/ |
 | `docs/conclusion.html` | Conclusion: is it worth it? (produced with AI): https://blakedjoplin.github.io/Fin_Case_Study_FL2026/conclusion.html |
 | `model/breakeven.py` | Break-even cash flow model with verified inputs: scenario tables, blended lives, NPV check, revenue needed |
+| `docs/fin-case-model.xlsx` | Excel model with live formulas (change any blue input; everything recalculates). Built by `model/export_excel.py` |
+| `model/export_excel.py` | Builds the Excel model from the same inputs as `breakeven.py` |
 | `model/charts.py` | Renders the LinkedIn images in `assets/` (needs matplotlib) |
 | `assets/ba-ii-plus-check/` | BA II Plus emulator screenshots confirming 135.47, 88.05 and 22.75 |
 | `assets/` | `multiyear-revenue-needed.png` (2025–29 stacked), `hero-revenue-needed.png` (wide), `hero-revenue-needed-portrait.png` (LinkedIn 1080×1350), `heatmap-life-vs-return.png`, `calculator-demo.gif` |
@@ -23,9 +25,17 @@ Project notes, logs and planning live in a separate Obsidian vault, not in this 
 
 ## Run the model
 ```
-python model/breakeven.py
+python model/breakeven.py      # tables, multi-year, worth-it test
+python model/charts.py         # re-render the PNG charts (needs matplotlib)
+python model/export_excel.py   # rebuild docs/fin-case-model.xlsx (needs openpyxl)
 ```
-No dependencies beyond Python 3.
+
+## Excel export
+- On the website, **Export my numbers to Excel** downloads your current scenario (assumptions, one-year result, multi-year table, worth-it test) as an .xlsx file, built in the browser with SheetJS.
+- **Download the full Excel model** gets `docs/fin-case-model.xlsx`, where every number is a formula driven by the Inputs sheet.
+
+## Updating the numbers
+The site does not pull data live. Inputs are typed in from company releases, calls and filings (as of Q3 2026 earnings, Oct 2026). To update after new earnings: edit the inputs in `model/breakeven.py`, the matching constants in `docs/index.html` (company capex on the checkboxes, `CLOUD26`, `CAPEX25`, `RUN`, `BASE2024`, `CUR_GROWTH`) and the text on `docs/conclusion.html`; then rerun the three scripts above and push.
 
 ## Status
 Capex guidance and cloud revenue verified against each company's own Q3 2026 earnings release or call transcript (Oct 21–29, 2026). AWS EBITDA margin from Amazon's Q3 2026 10-Q; server lives from each company's 10-K; server/building split from Alphabet's Q3 2026 call (65/35), cross-checked with Meta's 10-K. Required return and building life are labeled assumptions. This is a back-of-the-envelope model, not a forecast.
