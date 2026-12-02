@@ -85,7 +85,7 @@ lines = [
     ("Revenue needed = (C − tax × depreciation) ÷ (EBITDA margin × (1 − tax)), with straight-line depreciation.", BLACK),
     ("Each year's capex starts earning the year after it's spent; servers and buildings are separate annuities.", BLACK),
     ("", BLACK),
-    ("Back-of-the-envelope model built in a week for a finance class. Not a forecast or investment advice.", NOTE),
+    ("Back-of-the-envelope model done as a class project (FIN 3010, SLU). Not a forecast or investment advice.", NOTE),
 ]
 for i, (t, f) in enumerate(lines, start=1):
     ws.cell(row=i, column=1, value=t).font = f

@@ -7,7 +7,7 @@ compared with AWS, Google Cloud and Azure revenue.
 
 Project notes, logs and planning live in a separate Obsidian vault, not in this repo.
 
-> **Disclaimer.** A back-of-the-envelope model built in a week for a finance class, not a forecast or investment advice. Each year's capex is treated as a project that starts earning the following year; spending after 2026 is an assumption (flat by default) and the model covers 2025–2029 by default. Not all of this capex is for cloud (Amazon's includes its retail network). Companies define capex differently (cash vs. including finance leases; Microsoft's figures are calendar-year). The EBITDA margin is AWS's current average applied to new revenue; required return and building life are assumptions.
+> **Disclaimer.** A back-of-the-envelope model done as a class project (FIN 3010, SLU), not a forecast or investment advice. Each year's capex is treated as a project that starts earning the following year; spending after 2026 is an assumption (flat by default) and the model covers 2025–2029 by default. Not all of this capex is for cloud (Amazon's includes its retail network). Companies define capex differently (cash vs. including finance leases; Microsoft's figures are calendar-year). The EBITDA margin is AWS's current average applied to new revenue; required return and building life are assumptions.
 
 ## Contents
 | Path | What |
