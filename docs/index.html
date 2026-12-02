@@ -71,6 +71,7 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 <p class="note">FIN 3010 · Principles of Finance · Saint Louis University · Fall 2026</p>
 <h1>What would AI data centers have to earn?</h1>
 <p style="margin:.25rem 0 1rem"><a href="conclusion.html" style="font-weight:650">Read our conclusion: is it worth it? →</a> <span class="note">(produced with AI)</span></p>
+<p class="note" style="margin:0 0 1rem">Numbers as of Q3 2026 earnings (late October 2026), the latest the companies have reported. We update them after each earnings season.</p>
 <p class="lede">Amazon, Alphabet and Microsoft expect to spend about <strong>$590 billion</strong> on capital expenditures in 2026 (Meta adds another $140 billion). Treat one year of that spending as a single capital budgeting project: what annual cash flow makes it break even, with an NPV of zero, and how much new revenue is that?</p>
 
 <section class="card" aria-label="Break-even calculator">
@@ -136,7 +137,7 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 <p>This is the NPV rule from our Unit 6 case turned around. Instead of asking whether a project's cash flows beat its cost, we ask what constant annual cash flow <em>C</em> over the asset's life <em>n</em> makes NPV equal zero at required return <em>r</em>:</p>
 <p style="text-align:center;font-family:Georgia,serif;font-size:18px"><em>C</em> = <em>I</em> × <em>r</em> / (1 − (1 + <em>r</em>)<sup>−<em>n</em></sup>)</p>
 <p>That's the same calculation as a loan payment (Excel <code>=PMT(r, n, -I)</code>). Check it on a financial calculator: <code>N = 6, I/Y = 10, PV = −590, FV = 0, CPT PMT</code> → <strong>135.5</strong>. Servers and buildings wear out at different speeds, so the page adds two of these annuities together.</p>
-<p>We checked these on a BA II Plus emulator: all $590B over 6 years gives PMT = 135.47; the base case is servers (PV −383.5, N 6) = 88.05 plus buildings (PV −206.5, N 25) = 22.75, for 110.80. <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026/tree/main/assets/ba-ii-plus-check">Screenshots</a>.</p>
+<p>We checked these on a BA II Plus emulator (October 2026 inputs): all $590B over 6 years gives PMT = 135.47; the base case is servers (PV −383.5, N 6) = 88.05 plus buildings (PV −206.5, N 25) = 22.75, for 110.80. <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026/tree/main/assets/ba-ii-plus-check">Screenshots</a>.</p>
 <p>To turn cash flow into revenue, we assume new revenue earns an EBITDA margin <em>m</em>, taxed at 21%, with straight-line depreciation <em>D</em> as a tax shield: revenue = (<em>C</em> − 0.21 × <em>D</em>) / (<em>m</em> × 0.79).</p>
 
 <h2>Inputs, as of Q3 2026 earnings (October 2026)</h2>
