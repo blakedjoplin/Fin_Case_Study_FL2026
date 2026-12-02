@@ -37,7 +37,7 @@ python model/export_excel.py   # rebuild docs/fin-case-model.xlsx (needs openpyx
 ## Updating the numbers
 The site does not pull data live. Inputs are typed in from company releases, calls and filings (as of Q3 2026 earnings, Oct 2026). To update after new earnings: edit the inputs in `model/breakeven.py`, the matching constants in `docs/index.html` (company capex on the checkboxes, `CLOUD26`, `CAPEX25`, `RUN`, `BASE2024`, `CUR_GROWTH`) and the text on `docs/conclusion.html`; then rerun the three scripts above and push.
 
-A scheduled check runs on the 10th of February, May, August and November (after each earnings season). If the companies have reported newer numbers, it verifies them against the primary sources, updates every place above, and opens a pull request for review. Nothing changes on the live site until the pull request is merged.
+Planned: after each earnings season, check for newer numbers, verify them against the primary sources, update every place above, and open a pull request for review. Nothing changes on the live site until the pull request is merged.
 
 ## Status
 Capex guidance and cloud revenue verified against each company's own Q3 2026 earnings release or call transcript (Oct 21–29, 2026). AWS EBITDA margin from Amazon's Q3 2026 10-Q; server lives from each company's 10-K; server/building split from Alphabet's Q3 2026 call (65/35), cross-checked with Meta's 10-K. Required return and building life are labeled assumptions. This is a back-of-the-envelope model, not a forecast.
