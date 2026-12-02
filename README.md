@@ -19,6 +19,7 @@ Project notes, logs and planning live in a separate Obsidian vault, not in this 
 | `model/export_excel.py` | Builds the Excel model from the same inputs as `breakeven.py` |
 | `model/charts.py` | Renders the LinkedIn images in `assets/` (needs matplotlib) |
 | `assets/ba-ii-plus-check/` | BA II Plus emulator screenshots confirming 135.47, 88.05 and 22.75 |
+| `.claude/skills/ba-ii-plus-check/` | Claude skill to redo the BA II Plus check after inputs change: prints the keystrokes and expected PMTs from the model (`scripts/checks.py`), runs them on the emulator, records screenshots. Includes a BA II Plus–style TVM solver (`scripts/tvm.py`) |
 | `assets/` | `multiyear-revenue-needed.png` (2025–29 stacked), `hero-revenue-needed.png` (wide), `hero-revenue-needed-portrait.png` (LinkedIn 1080×1350), `heatmap-life-vs-return.png`, `calculator-demo.gif` |
 | `concepts/concepts-sketch.html` | Early sketches of the three deliverable concepts (open in a browser) |
 | `resources/sources.md` | Public data sources used to verify every input |

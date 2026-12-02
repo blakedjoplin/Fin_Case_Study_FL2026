@@ -11,3 +11,5 @@ Keys: `2ND CLR TVM`, then enter N, I/Y, PV, FV = 0, `CPT PMT`.
 | Base case total (servers + buildings) | | | | | **110.80** | 110.8 |
 
 Screenshots in this folder.
+
+To redo this check after the inputs change, use the skill in `.claude/skills/ba-ii-plus-check/` (`python .claude/skills/ba-ii-plus-check/scripts/checks.py` prints the keystrokes and expected results).
