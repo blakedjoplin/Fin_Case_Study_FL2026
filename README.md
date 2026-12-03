@@ -12,8 +12,8 @@ Project notes, logs and planning live in a separate Obsidian vault, not in this 
 ## Contents
 | Path | What |
 |---|---|
-| `docs/index.html` | Public break-even calculator (GitHub Pages): https://blakedjoplin.github.io/Fin_Case_Study_FL2026/ |
-| `docs/conclusion.html` | Conclusion: is it worth it? (produced with AI): https://blakedjoplin.github.io/Fin_Case_Study_FL2026/conclusion.html |
+| `docs/index.html` | The website (GitHub Pages): break-even calculator, multi-year view, Excel export and the conclusion (produced with AI): https://blakedjoplin.github.io/Fin_Case_Study_FL2026/ |
+| `docs/conclusion.html` | Redirect to the conclusion section of the main page (the conclusion is now part of `index.html`, at `#conclusion`) |
 | `model/breakeven.py` | Break-even cash flow model with verified inputs: scenario tables, blended lives, NPV check, revenue needed |
 | `docs/fin-case-model.xlsx` | Excel model with live formulas (change any blue input; everything recalculates). Built by `model/export_excel.py` |
 | `model/export_excel.py` | Builds the Excel model from the same inputs as `breakeven.py` |
@@ -36,7 +36,7 @@ python model/export_excel.py   # rebuild docs/fin-case-model.xlsx (needs openpyx
 - **Download the full Excel model** gets `docs/fin-case-model.xlsx`, where every number is a formula driven by the Inputs sheet.
 
 ## Updating the numbers
-The site does not pull data live. Inputs are typed in from company releases, calls and filings (as of Q3 2026 earnings, Oct 2026). To update after new earnings: edit the inputs in `model/breakeven.py`, the matching constants in `docs/index.html` (company capex on the checkboxes, `CLOUD26`, `CAPEX25`, `RUN`, `BASE2024`, `CUR_GROWTH`) and the text on `docs/conclusion.html`; then rerun the three scripts above and push.
+The site does not pull data live. Inputs are typed in from company releases, calls and filings (as of Q3 2026 earnings, Oct 2026). To update after new earnings: edit the inputs in `model/breakeven.py`, the matching constants in `docs/index.html` (company capex on the checkboxes, `CLOUD26`, `CAPEX25`, `RUN`, `BASE2024`, `CUR_GROWTH`) and the conclusion section of `docs/index.html`; then rerun the three scripts above and push.
 
 A scheduled check runs on the 10th of February, May, August and November, after each earnings season. If the companies have reported newer numbers, it verifies them against the primary sources, updates every place above and opens a pull request for review. Nothing changes on the live site until the pull request is merged.
 

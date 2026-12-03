@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://blakedjoplin.github.io/Fin_Case_Study_FL2026/hero-revenue-needed.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--ink:#1f1f1e;--ink2:#52514e;--muted:#6b6a65;--line:#e1e0d9;--bg:#fafaf8;--card:#fff;--tile:#f1efe8;--blue:#2a78d6;--gray:#b4b2a9;--warn-bg:#faeeda;--warn:#633806;--r:10px}
-@media (prefers-color-scheme:dark){:root{--ink:#f0efec;--ink2:#c3c2b7;--muted:#9a9890;--line:#2c2c2a;--bg:#151515;--card:#1f1f1f;--tile:#2a2a28;--blue:#3987e5;--gray:#5f5e5a;--warn-bg:#412402;--warn:#fac775}}
+:root{--ink:#1f1f1e;--ink2:#52514e;--muted:#6b6a65;--line:#e1e0d9;--bg:#fafaf8;--card:#fff;--tile:#f1efe8;--blue:#2a78d6;--gray:#b4b2a9;--warn-bg:#faeeda;--warn:#633806;--blue-bg:#e6f1fb;--blue-ink:#0c447c;--green:#0b7a0b;--red:#b42727;--r:10px}
+@media (prefers-color-scheme:dark){:root{--ink:#f0efec;--ink2:#c3c2b7;--muted:#9a9890;--line:#2c2c2a;--bg:#151515;--card:#1f1f1f;--tile:#2a2a28;--blue:#3987e5;--gray:#5f5e5a;--warn-bg:#412402;--warn:#fac775;--blue-bg:#0c2a4a;--blue-ink:#b5d4f4;--green:#5cc35c;--red:#ef7a7a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:760px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
@@ -27,6 +27,7 @@ h2{font-size:19px;margin:2.25rem 0 .75rem;font-weight:650}
 .row output{font-size:14px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--blue)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:1rem}
+.tiles.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .tile{background:var(--tile);border-radius:var(--r);padding:1rem}
 .tile .k{font-size:13px;color:var(--ink2)}
 .tile .v{font:600 34px/1.15 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums lining-nums}
@@ -62,15 +63,28 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin-top:.75rem}
 .leg span{display:inline-flex;align-items:center;gap:6px}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:2px}
+.ai{display:flex;gap:12px;align-items:flex-start;background:var(--blue-bg);color:var(--blue-ink);border-radius:var(--r);padding:.85rem 1rem;font-size:14.5px;margin:1rem 0 1.5rem}
+.ai b{font-weight:650}
+.ai .tag{flex:none;font-size:12px;font-weight:700;letter-spacing:.02em;border:1.5px solid currentColor;border-radius:6px;padding:1px 7px;margin-top:2px}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.4rem;margin:1rem 0}
+.verdict .k{font-size:13px;color:var(--ink2);margin-bottom:.25rem}
+.verdict .v{font:600 26px/1.25 Georgia,"Times New Roman",serif;margin:0 0 .5rem}
+#conclusion~img,main img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;margin:.5rem 0}
+h3.sub{font-size:16.5px;margin:1.75rem 0 .5rem;font-weight:650}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.col h3{font-size:16px;margin:0 0 .5rem}
+.col.for h3{color:var(--green)} .col.against h3{color:var(--red)}
+.col ul{margin:0;padding-left:1.1rem} .col li{margin:.4rem 0;font-size:15px}
 .fine{font-size:12px;line-height:1.55;color:var(--muted);margin-top:2rem}
-@media (max-width:560px){.mycol .tot{display:none}.mychart,.myx{gap:2px}.myx{font-size:10px}.row{grid-template-columns:1fr auto;gap:2px 12px}.row input{grid-column:1/-1;grid-row:2}.bar{grid-template-columns:1fr}h1{font-size:25px}}
+@media (max-width:560px){.verdict .v{font-size:22px}.mycol .tot{display:none}.mychart,.myx{gap:2px}.myx{font-size:10px}.row{grid-template-columns:1fr auto;gap:2px 12px}.row input{grid-column:1/-1;grid-row:2}.bar{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
 <body>
 <main>
 <p class="note">FIN 3010 · Principles of Finance · Saint Louis University · Fall 2026</p>
 <h1>What would AI data centers have to earn?</h1>
-<p style="margin:.25rem 0 1rem"><a href="conclusion.html" style="font-weight:650">Read our conclusion: is it worth it? →</a> <span class="note">(produced with AI)</span></p>
+<p style="margin:.25rem 0 1rem"><a href="#conclusion" style="font-weight:650">Jump to our conclusion: is it worth it? ↓</a> <span class="note">(produced with AI)</span></p>
 <p class="note" style="margin:0 0 1rem">Numbers as of Q3 2026 earnings (late October 2026), the latest the companies have reported. We update them after each earnings season.</p>
 <p class="lede">Amazon, Alphabet and Microsoft expect to spend about <strong>$590 billion</strong> on capital expenditures in 2026 (Meta adds another $140 billion). Treat one year of that spending as a single capital budgeting project: what annual cash flow makes it break even, with an NPV of zero, and how much new revenue is that?</p>
 
@@ -133,6 +147,54 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 <p class="note" style="margin-top:.75rem">Bar totals are in $ billions. No company has given guidance past 2026; Alphabet says its 2027 capex will "increase significantly," so flat is a conservative default. Today's $439B of cloud revenue already includes some payoff from 2025 and earlier spending.</p>
 </section>
 
+
+<h2 id="conclusion">Our conclusion: is it worth it?</h2>
+<div class="ai" role="note"><span class="tag">AI</span><div><b>Produced with AI.</b> This conclusion was written by Claude, Anthropic's AI model, from our break-even model and the company filings we verified. Every number can be reproduced from the <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026">code</a>; the judgment is a summary of what those numbers imply, not a forecast or investment advice.</div></div>
+
+<section class="verdict" aria-label="Short answer">
+<div class="k">Short answer</div>
+<p class="v">Probably worth it, if today's growth lasts. But it's a bet with little room for error.</p>
+<p style="margin:0">Amazon, Alphabet and Microsoft's 2025–29 spending breaks even only if their clouds keep growing at least <strong>~31% a year through 2030</strong>. Over the past year they grew <strong>56%</strong>. Lower margins or faster-aging chips would push the bar above even that.</p>
+</section>
+
+<div class="tiles four">
+  <div class="tile"><div class="k">Capex, 2025–29</div><div class="v">$2.7T</div><div class="s">2025 actual, 2026 guidance, then flat</div></div>
+  <div class="tile"><div class="k">Peak new revenue needed</div><div class="v">$944B</div><div class="s">a year in 2030–31</div></div>
+  <div class="tile"><div class="k">Growth needed</div><div class="v">≥31%</div><div class="s">a year, AWS + Google Cloud + Azure</div></div>
+  <div class="tile"><div class="k">Growth, past year</div><div class="v">56%</div><div class="s">Q3 2026 vs. Q3 2025</div></div>
+</div>
+
+<h3 class="sub">The test</h3>
+<p>Our calculator shows how much new revenue each year's spending needs to reach an NPV of zero at a 10% required return. Stacking five years of spending, that need peaks at about $944 billion a year in 2030–31. The three clouds already earned about $226 billion in 2024 from older data centers, so by 2030 they'd need roughly <strong>$1.17 trillion</strong> of revenue a year. They're at about $439 billion today.</p>
+<p>The question becomes: how fast must revenue grow to stay ahead of that need every year? The answer is about <strong>31% a year</strong>. The tightest year is 2028, when three years of servers are paying off at once.</p>
+<img src="conclusion-growth-needed.png" alt="Bar chart: growth needed is 31% in the base case, 27% at an 8% required return, 35% at 12%, 36% if capex grows 20% a year, 60% if new revenue earns a 40% margin, and 66% if chips last 3 years; actual growth over the past year was 56%." width="1600" height="1080">
+
+<h3 class="sub">Evidence on both sides</h3>
+<div class="two">
+<div class="col for"><h3>Why it could be worth it</h3><ul>
+<li><b>Growth is well above the bar.</b> In Q3 2026, AWS grew 39%, Google Cloud 103% and Azure 48%; combined, 56%.</li>
+<li><b>Revenue is already contracted.</b> Google Cloud's backlog was reported at $561 billion; Microsoft's commercial backlog was $677 billion, up 73%.</li>
+<li><b>Demand exceeds supply.</b> Microsoft's CFO said delayed third-party capacity, not weak demand, held back its spending, and that demand still exceeds supply; Alphabet has said it expects to stay supply-constrained.</li>
+<li><b>Margins are rising.</b> Google Cloud's operating margin rose to 36.2% from 23.7% a year earlier; AWS's EBITDA margin is about 59%.</li>
+</ul></div>
+<div class="col against"><h3>Why it might not be</h3><ul>
+<li><b>Little room for error.</b> If new AI revenue earns a 40% margin instead of AWS's 59%, the bar rises to 60% growth a year, above today's pace. If chips are obsolete in 3 years, it's 66%.</li>
+<li><b>Spending keeps rising.</b> Alphabet expects 2027 capex to "increase significantly." If capex grows 20% a year instead of staying flat, the bar rises to 36%.</li>
+<li><b>Concentration.</b> Microsoft's backlog grew 84% in fiscal 2026 but only 25% excluding OpenAI, so a large share depends on one customer.</li>
+<li><b>Cash is tight now.</b> In Q3 2026, Alphabet's free cash flow was about −$9.1 billion and Meta's −$2.1 billion; Amazon's trailing-12-month free cash flow was an outflow of $42.4 billion.</li>
+</ul></div>
+</div>
+
+<h3 class="sub">What would change the answer</h3>
+<ul>
+<li><b>Cloud growth slowing toward 30%.</b> At 25% a year, revenue falls short of the need from 2027 to 2030.</li>
+<li><b>2027 guidance in January.</b> Every extra $100 billion a year of capex raises the bar.</li>
+<li><b>Server lives getting shorter.</b> Amazon already cut some servers from six years to five. Shorter lives are the single biggest risk in our model.</li>
+<li><b>Backlog turning into revenue.</b> Contracted revenue only counts once it's delivered and paid for.</li>
+</ul>
+
+<p class="fine"><strong>Produced with AI.</strong> Written by Claude (Anthropic) from our model; numbers verified against company filings and calls as of October 2026 and independently re-checked, including on a BA II Plus emulator. <strong>Assumptions:</strong> 10% required return; 65% of capex in servers lasting 6 years and 35% in buildings lasting 25 years; AWS's ~59% EBITDA margin on new revenue; 21% tax; capex flat at the 2026 level for 2027–29; revenue from pre-2025 data centers stays at its 2024 level (AWS $107.6B, Google Cloud $43.3B, Azure approximated by its July 2024–June 2025 total of about $75B). The test asks cloud revenue alone to pay back all capex, although some of it also serves Amazon's retail network and Google's other businesses, so it leans toward "harder to justify." Meta is excluded because its AI payoff shows up in advertising. Back-of-the-envelope model done as a class project; not a forecast or investment advice.</p>
+
 <h2>How it works</h2>
 <p>This is the NPV rule from our Unit 6 case turned around. Instead of asking whether a project's cash flows beat its cost, we ask what constant annual cash flow <em>C</em> over the asset's life <em>n</em> makes NPV equal zero at required return <em>r</em>:</p>
 <p style="text-align:center;font-family:Georgia,serif;font-size:18px"><em>C</em> = <em>I</em> × <em>r</em> / (1 − (1 + <em>r</em>)<sup>−<em>n</em></sup>)</p>
@@ -166,7 +228,7 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 </table></div>
 
 <footer>
-Built by Blake Joplin and Gianni Herdlick for FIN 3010 (Prof. Marcus Painter), Chaifetz School of Business, Saint Louis University. <strong>Not investment advice:</strong> a back-of-the-envelope model done as a class project. Code and model: <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026">github.com/blakedjoplin/Fin_Case_Study_FL2026</a>. <a href="conclusion.html">Conclusion</a> (produced with AI).
+Built by Blake Joplin and Gianni Herdlick for FIN 3010 (Prof. Marcus Painter), Chaifetz School of Business, Saint Louis University. <strong>Not investment advice:</strong> a back-of-the-envelope model done as a class project. Code and model: <a href="https://github.com/blakedjoplin/Fin_Case_Study_FL2026">github.com/blakedjoplin/Fin_Case_Study_FL2026</a>. <a href="#conclusion">Conclusion</a> (produced with AI).
 </footer>
 </main>
 <script>
