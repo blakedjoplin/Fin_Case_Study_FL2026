@@ -66,7 +66,7 @@ ws = wb.active
 ws.title = "How to use"
 lines = [
     ("What would AI data centers have to earn? — Excel model", TITLE),
-    ("FIN 3010, Saint Louis University · Blake Joplin & Gianni · data as of Q3 2026 earnings (Oct 2026)", NOTE),
+    ("FIN 3010, Saint Louis University · Blake Joplin & Gianni Herdlick · data as of Q3 2026 earnings (Oct 2026)", NOTE),
     ("", BLACK),
     ("How to use", BOLD),
     ("1. Change any BLUE number on the Inputs sheet. Everything else is a formula and updates automatically.", BLACK),
